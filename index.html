@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e111b" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sebastian" />
+  <title>Sebastian — Personal Shift &amp; Pay Steward</title>
+  <link rel="manifest" href="./manifest.json" id="pwaManifestLink" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0e111b;
+      --bg-elev: #151a29;
+      --bg-card: #192033;
+      --bg-soft: #212a42;
+      --border: rgba(232, 195, 96, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f3f5fa;
+      --text-muted: #98a2bd;
+      --text-dim: #6f7a98;
+      --gold: #e8c360;
+      --gold-strong: #f4d67c;
+      --gold-bg: rgba(232, 195, 96, 0.14);
+      --gold-text: #141722;
+      --green: #38c985;
+      --green-bg: rgba(56, 201, 133, 0.14);
+      --amber: #f5a623;
+      --amber-bg: rgba(245, 166, 35, 0.15);
+      --red: #f26464;
+      --red-bg: rgba(242, 100, 100, 0.15);
+      --blue: #60a5fa;
+      --blue-bg: rgba(96, 165, 250, 0.14);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --nav-h: 68px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f5f8;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #eef1f7;
+      --border: rgba(168, 126, 26, 0.22);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --text: #161b29;
+      --text-muted: #5a647d;
+      --text-dim: #838ea8;
+      --gold: #b8881e;
+      --gold-strong: #9c7112;
+      --gold-bg: rgba(184, 136, 30, 0.12);
+      --gold-text: #ffffff;
+      --green: #168f57;
+      --green-bg: rgba(22, 143, 87, 0.12);
+      --amber: #c97a06;
+      --amber-bg: rgba(201, 122, 6, 0.12);
+      --red: #cf3636;
+      --red-bg: rgba(207, 54, 54, 0.11);
+      --blue: #2563eb;
+      --blue-bg: rgba(37, 99, 235, 0.11);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding-top: calc(env(safe-area-inset-top, 0px));
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 22px);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101422;
+      overflow: hidden;
+    }
+    .brand-icon svg { width: 38px; height: 38px; display: block; }
+    .brand-title {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.2px;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .save-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid rgba(56, 201, 133, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .save-pill.show { opacity: 1; transform: translateY(0); }
+
+    main { padding: 14px 14px 10px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow);
+    }
+    .card.accent-card {
+      border-color: var(--border);
+      background: linear-gradient(160deg, var(--bg-card) 0%, color-mix(in srgb, var(--gold) 6%, var(--bg-card)) 100%);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+    .small { font-size: 12.5px; }
+    .xsmall { font-size: 11.5px; }
+
+    /* Buttons */
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--gold-text);
+      border-color: transparent;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline-gold {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border-color: var(--border);
+    }
+    .btn-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(56, 201, 133, 0.3);
+    }
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: rgba(242, 100, 100, 0.3);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
+    .btn-block { width: 100%; }
+
+    /* Inputs */
+    input[type="text"], input[type="number"], input[type="date"], input[type="time"], select {
+      width: 100%;
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Controls Bar */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .nav-controls .date-input-wrap { flex: 1; min-width: 132px; }
+
+    /* Progress & Hero Stats */
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.1;
+    }
+    .status-green { color: var(--green); }
+    .status-amber { color: var(--amber); }
+    .status-red { color: var(--red); }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fill-green { background: var(--green); }
+    .fill-amber { background: var(--amber); }
+    .fill-red { background: var(--red); }
+
+    .stat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .mini-stat {
+      background: var(--bg-soft);
+      border-radius: 11px;
+      padding: 9px 10px;
+      border: 1px solid var(--border-subtle);
+    }
+    .mini-stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+    .mini-stat-val { font-size: 15px; font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .badge-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--border); }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-plan { background: transparent; color: var(--blue); border: 1px dashed var(--blue); }
+
+    /* Alerts */
+    .alert-box {
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      border: 1px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert-red { background: var(--red-bg); border-color: rgba(242, 100, 100, 0.35); color: var(--text); }
+    .alert-amber { background: var(--amber-bg); border-color: rgba(245, 166, 35, 0.35); color: var(--text); }
+    .alert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Day Rows */
+    .day-list { display: flex; flex-direction: column; gap: 8px; }
+    .day-row {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .day-row:hover { border-color: var(--border); }
+    .day-row.is-today { border-color: var(--border); background: color-mix(in srgb, var(--gold) 7%, var(--bg-elev)); }
+    .day-row.is-tomorrow {
+      border-style: dashed;
+      border-color: var(--border);
+      background: color-mix(in srgb, var(--blue) 5%, var(--bg-elev));
+      margin-top: 10px;
+    }
+    .day-left { min-width: 0; flex: 1; }
+    .day-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .day-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .day-right { text-align: right; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .day-hours { font-weight: 800; font-size: 15px; }
+    .day-pay { font-size: 11.5px; color: var(--gold); font-weight: 600; }
+
+    /* Tomorrow Forecast Card */
+    .forecast-card {
+      background: linear-gradient(155deg, color-mix(in srgb, var(--blue) 9%, var(--bg-card)), var(--bg-card));
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+
+    /* Calendar Grid */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-cell {
+      min-height: 64px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    .cal-cell.other-month { opacity: 0.42; }
+    .cal-cell.in-range {
+      background: color-mix(in srgb, var(--gold) 13%, var(--bg-elev));
+      border-color: rgba(232, 195, 96, 0.42);
+    }
+    .cal-cell.range-start {
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+    .cal-cell.is-today .cal-num {
+      background: var(--gold);
+      color: var(--gold-text);
+      border-radius: 6px;
+      padding: 0 4px;
+    }
+    .cal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2px; }
+    .cal-num { font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+    .cal-over-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .cal-cycle-tag {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .cal-badges { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+    .cal-chip {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 3px;
+      border-radius: 4px;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-chip.worked { background: var(--green-bg); color: var(--green); }
+    .cal-chip.planned { border: 1px dashed var(--blue); color: var(--blue); background: var(--blue-bg); }
+
+    /* Paint & Batch Controls */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip-btn {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+    .chip-btn.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--gold-bg); border-color: var(--gold); }
+    .switch input:checked + .slider:before { transform: translateX(20px); background: var(--gold); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 8px 7px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    th { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    td.num, th.num { text-align: right; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: var(--bg-soft); }
+    tr.active-period-row { background: var(--gold-bg); }
+    tfoot td { font-weight: 800; border-top: 2px solid var(--border); color: var(--gold); }
+
+    /* PWA Icon Previews */
+    .icon-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+    .icon-preview-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .icon-preview-box img, .icon-preview-box svg {
+      width: 72px;
+      height: 72px;
+      display: block;
+    }
+    .icon-rounded { border-radius: 18px; border: 1px solid var(--border); overflow: hidden; }
+    .icon-circle { border-radius: 50%; border: 1px solid var(--border); overflow: hidden; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elev) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      color: var(--text-muted);
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+    }
+    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+    .nav-btn.active {
+      color: var(--gold);
+      background: linear-gradient(180deg, var(--gold-bg) 0%, transparent 100%);
+      border-top: 2px solid var(--gold);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 16, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 560px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: var(--bg-elev);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .seg-btn.active { background: var(--gold); color: var(--gold-text); }
+
+    .existing-shift-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .existing-shift-item.editing { border-color: var(--gold); background: var(--gold-bg); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .divider { height: 1px; background: var(--border-subtle); margin: 12px 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" id="headerBrandIcon" aria-hidden="true"></div>
+        <div style="min-width:0">
+          <div class="brand-title">Sebastian</div>
+          <div class="brand-sub">Personal Shift &amp; Pay Steward</div>
+        </div>
+      </div>
+      <div class="save-pill" id="saveToast">Saved ✓</div>
+    </header>
+
+    <main>
+      <!-- ==================== TAB 1: WORK HOURS ==================== -->
+      <section class="tab-panel active" id="tab-work">
+        <div class="card">
+          <div class="section-label">
+            <span>Rolling 7-Day Window (Ending Date)</span>
+            <span id="workRangeBadge" class="badge badge-gold"></span>
+          </div>
+          <div class="nav-controls">
+            <button type="button" id="btnPrevDay">&lt; Prev</button>
+            <button type="button" id="btnToday">Today</button>
+            <button type="button" id="btnTomorrow">Tomorrow</button>
+            <button type="button" id="btnNextDay">Next &gt;</button>
+          </div>
+          <div class="nav-controls" style="margin-bottom:0">
+            <div class="date-input-wrap">
+              <input type="date" id="anchorDateInput" aria-label="Window End Date" />
+            </div>
+            <button type="button" class="btn-gold" id="btnQuickAddAnchor">+ Add Shift</button>
+          </div>
+        </div>
+
+        <!-- Overlap Warning Banner -->
+        <div id="workOverlapAlert" class="hidden"></div>
+
+        <!-- Live 40h Summary Dashboard -->
+        <div class="card accent-card">
+          <div class="section-label">
+            <span>7-Day Cap Status</span>
+            <span id="workCapLabel" class="badge badge-gold">40h Cap</span>
+          </div>
+          <div class="hero-row">
+            <div>
+              <div class="xsmall muted" id="workHeroSub">Remaining in this 7-day window</div>
+              <div class="hero-value" id="workHeroValue">40h 0m</div>
+            </div>
+            <div style="text-align:right">
+              <div class="xsmall muted">Total Logged</div>
+              <div style="font-size:18px;font-weight:800" id="workTotalHours">0h 0m</div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-green" id="workProgressFill" style="width:0%"></div>
+          </div>
+          <div id="workSplitNote" class="xsmall muted hidden" style="margin-bottom:8px"></div>
+          <div class="stat-grid-3">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Days Logged</div>
+              <div class="mini-stat-val" id="workDaysLogged">0 / 7</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Daily Pace</div>
+              <div class="mini-stat-val" id="workDailyPace">5h 43m</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Est. 7-Day Pay</div>
+              <div class="mini-stat-val" id="workWindowPay">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours Left for Tomorrow Forecast Card -->
+        <div class="card forecast-card">
+          <div class="section-label">
+            <span id="tomorrowCardTitle">Hours Left for Tomorrow</span>
+            <span id="tomorrowDateBadge" class="badge badge-blue"></span>
+          </div>
+          <div class="hero-row" style="margin-bottom:8px">
+            <div>
+              <div class="xsmall muted">Available to work</div>
+              <div class="hero-value" style="font-size:26px" id="tomorrowAvailableVal">40h 0m</div>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="btn-sm btn-gold" id="btnLogTomorrow">+ Log Tomorrow</button>
+              <button type="button" class="btn-sm" id="btnViewTomorrow">View Tomorrow</button>
+            </div>
+          </div>
+          <div class="small muted" id="tomorrowDropoffText"></div>
+          <div class="small" id="tomorrowTighterWarn" style="margin-top:6px"></div>
+        </div>
+
+        <!-- 7-Day Breakdown List + Tomorrow Preview -->
+        <div class="card">
+          <div class="section-label">
+            <span>7-Day Breakdown (Day 1 → Day 7)</span>
+            <span class="xsmall dim">Tap any day to edit</span>
+          </div>
+          <div class="day-list" id="workDayList"></div>
+          <div id="tomorrowPreviewContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CALENDAR ==================== -->
+      <section class="tab-panel" id="tab-calendar">
+        <div class="card">
+          <div class="section-label">
+            <span id="calMonthTitle">December 2026</span>
+            <div class="pill-row">
+              <button type="button" class="btn-xs" id="btnCalPrev">&lt;</button>
+              <button type="button" class="btn-xs" id="btnCalToday">Today</button>
+              <button type="button" class="btn-xs" id="btnCalNext">&gt;</button>
+            </div>
+          </div>
+
+          <!-- Quick Fill Bar -->
+          <div style="background:var(--bg-elev);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;margin-bottom:10px">
+            <div class="pill-row" style="justify-content:space-between;margin-bottom:8px">
+              <span class="xsmall" style="font-weight:700;color:var(--gold)">QUICK FILL PLANNER</span>
+              <div class="pill-row">
+                <button type="button" class="btn-xs" id="btnTogglePaint">Paint Mode: OFF</button>
+                <button type="button" class="btn-xs" id="btnToggleBatch">Batch Range ▾</button>
+              </div>
+            </div>
+            <div id="paintConfigBox" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle)">
+              <div class="xsmall muted" style="margin-bottom:6px">Tap any calendar date to toggle a <b>Planned</b> shift:</div>
+              <div class="pill-row" style="margin-bottom:8px">
+                <button type="button" class="chip-btn paint-preset active" data-mins="330">5h 30m</button>
+                <button type="button" class="chip-btn paint-preset" data-mins="300">5h</button>
+                <button type="button" class="chip-btn paint-preset" data-mins="360">6h</button>
+                <button type="button" class="chip-btn paint-preset" data-mins="480">8h</button>
+              </div>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label">Hours</label>
+                  <input type="number" id="paintHours" min="0" max="24" value="5" />
+                </div>
+                <div>
+                  <label class="field-label">Mins</label>
+                  <input type="number" id="paintMins" min="0" max="59" value="30" />
+                </div>
+                <div>
+                  <label class="field-label">Custom Train</label>
+                  <input type="number" id="paintTrain" placeholder="Default" min="0" />
+                </div>
+              </div>
+            </div>
+
+            <div id="batchConfigBox" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle)">
+              <div class="grid-2" style="margin-bottom:8px">
+                <div>
+                  <label class="field-label">Start Date</label>
+                  <input type="date" id="batchStart" />
+                </div>
+                <div>
+                  <label class="field-label">End Date</label>
+                  <input type="date" id="batchEnd" />
+                </div>
+              </div>
+              <label class="field-label">Weekdays</label>
+              <div class="pill-row" id="batchWeekdays" style="margin-bottom:8px">
+                <button type="button" class="chip-btn active" data-dow="1">Mon</button>
+                <button type="button" class="chip-btn active" data-dow="2">Tue</button>
+                <button type="button" class="chip-btn active" data-dow="3">Wed</button>
+                <button type="button" class="chip-btn active" data-dow="4">Thu</button>
+                <button type="button" class="chip-btn active" data-dow="5">Fri</button>
+                <button type="button" class="chip-btn" data-dow="6">Sat</button>
+                <button type="button" class="chip-btn" data-dow="0">Sun</button>
+              </div>
+              <div class="grid-3" style="margin-bottom:10px">
+                <div>
+                  <label class="field-label">Hours</label>
+                  <input type="number" id="batchHours" min="0" max="24" value="5" />
+                </div>
+                <div>
+                  <label class="field-label">Mins</label>
+                  <input type="number" id="batchMins" min="0" max="59" value="30" />
+                </div>
+                <div>
+                  <label class="field-label">Custom Wage</label>
+                  <input type="number" id="batchWage" placeholder="Default" min="0" />
+                </div>
+              </div>
+              <button type="button" class="btn-gold btn-block" id="btnApplyBatch">Fill Planned Shifts</button>
+            </div>
+          </div>
+
+          <div class="cal-weekdays">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+
+          <div class="pill-row xsmall muted" style="margin-top:10px;justify-content:space-between">
+            <span><span class="badge badge-green">5.5h</span> Worked</span>
+            <span><span class="badge badge-plan">P 5.5h</span> Planned</span>
+            <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:4px"></span>Over Cap</span>
+            <span style="color:var(--gold)">16·Start / 15·Cut / Pay</span>
+          </div>
+        </div>
+
+        <!-- Next 7 Days Inspector -->
+        <div class="card accent-card" id="calInspectorCard">
+          <div class="section-label">
+            <span>Next 7 Days Inspector</span>
+            <span class="badge badge-gold" id="calInspectorRange"></span>
+          </div>
+          <div id="calOverlapAlert" class="hidden"></div>
+          <div class="hero-row">
+            <div>
+              <div class="xsmall muted" id="calInspSub">Remaining capacity (Clicked → +6d)</div>
+              <div class="hero-value" style="font-size:26px" id="calInspRemaining">40h 0m</div>
+            </div>
+            <div style="text-align:right">
+              <div class="xsmall muted">Total (Worked + Plan)</div>
+              <div style="font-size:16px;font-weight:800" id="calInspTotal">0h 0m</div>
+              <div class="xsmall muted" id="calInspSplit"></div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-green" id="calInspBar" style="width:0%"></div>
+          </div>
+          <div class="stat-grid-2" style="margin-bottom:10px">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Est. 7-Day Pay</div>
+              <div class="mini-stat-val" id="calInspPay">—</div>
+            </div>
+            <div class="mini-stat" style="display:flex;align-items:center;justify-content:center">
+              <button type="button" class="btn-sm btn-green btn-block hidden" id="btnConfirmPastPlanned">✓ Confirm Past Planned</button>
+              <span class="xsmall muted" id="calNoPastPlanned">No past planned shifts</span>
+            </div>
+          </div>
+          <div class="day-list" id="calInspectorList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SALARY & PAY ==================== -->
+      <section class="tab-panel" id="tab-salary">
+        <!-- Default Rates & Projection -->
+        <div class="card">
+          <div class="section-label">
+            <span>Default Pay Rates</span>
+            <span class="xsmall dim">Applied unless overridden</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:8px">
+            <div>
+              <label class="field-label">Hourly Wage</label>
+              <input type="number" id="inputDefaultWage" placeholder="Enter wage" min="0" step="1" />
+            </div>
+            <div>
+              <label class="field-label">Train / Shift</label>
+              <input type="number" id="inputDefaultTrain" placeholder="Enter fee" min="0" step="1" />
+            </div>
+            <div>
+              <label class="field-label">Currency</label>
+              <input type="text" id="inputCurrency" maxlength="4" value="¥" />
+            </div>
+          </div>
+          <div id="ratesBlankHint" class="xsmall" style="color:var(--amber);margin-bottom:6px"></div>
+          <div class="switch-row" style="border-top:1px solid var(--border-subtle);padding-top:10px;margin-top:4px">
+            <div>
+              <div style="font-weight:700;font-size:13.5px">Include Planned Shifts</div>
+              <div class="xsmall muted">Toggle between Earned So Far vs. Projected Pay</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleIncludePlanned" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4-Level Overview: Daily / Weekly / Monthly / Yearly -->
+        <div class="card accent-card">
+          <div class="section-label">
+            <span>Earnings Overview</span>
+            <span class="badge badge-gold" id="salaryModeBadge">Earned Only</span>
+          </div>
+          <div class="stat-grid-2">
+            <div class="mini-stat">
+              <div class="mini-stat-label" id="ovDailyLabel">Daily (Today)</div>
+              <div class="mini-stat-val" id="ovDailyVal">—</div>
+              <div class="xsmall muted" id="ovDailySub">0h 0m</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Weekly (7-Day Window)</div>
+              <div class="mini-stat-val" id="ovWeeklyVal">—</div>
+              <div class="xsmall muted" id="ovWeeklySub">0h 0m</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label" id="ovMonthlyLabel">Monthly (16th–15th)</div>
+              <div class="mini-stat-val" id="ovMonthlyVal">—</div>
+              <div class="xsmall muted" id="ovMonthlySub">0h 0m</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label" id="ovYearlyLabel">Yearly (2026)</div>
+              <div class="mini-stat-val" id="ovYearlyVal">—</div>
+              <div class="xsmall muted" id="ovYearlySub">Actual Net: —</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active 16th-15th Pay Period -->
+        <div class="card">
+          <div class="section-label">
+            <span>Monthly Pay Period (16th → 15th)</span>
+            <span class="badge badge-gold" id="periodPaydayBadge"></span>
+          </div>
+          <div class="nav-controls">
+            <button type="button" class="btn-sm" id="btnPeriodPrev">&lt; Prev</button>
+            <button type="button" class="btn-sm" id="btnPeriodCurrent">Current</button>
+            <button type="button" class="btn-sm btn-outline-gold" id="btnPeriodLastNov">Nov 16–Dec 15</button>
+            <button type="button" class="btn-sm" id="btnPeriodNext">Next &gt;</button>
+          </div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:2px" id="periodTitleText"></div>
+          <div class="small muted" id="periodSubText" style="margin-bottom:12px"></div>
+
+          <div class="stat-grid-3" style="margin-bottom:12px">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Wage Pay</div>
+              <div class="mini-stat-val" id="periodWagePay">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Train Fees</div>
+              <div class="mini-stat-val" id="periodTrainPay">—</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Est. Gross</div>
+              <div class="mini-stat-val" style="color:var(--gold)" id="periodGrossPay">—</div>
+            </div>
+          </div>
+
+          <!-- Actual After-Tax Salary Entry -->
+          <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px">
+            <label class="field-label" style="color:var(--gold)">Actual Salary Received (After Tax on Payday)</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="number" id="inputActualNet" placeholder="Enter actual net salary received" min="0" step="1" />
+              <button type="button" class="btn-gold" id="btnSaveActualNet" style="flex-shrink:0">Save</button>
+            </div>
+            <div id="taxDiffSummary" class="small muted" style="margin-top:8px"></div>
+          </div>
+
+          <div class="section-label" style="margin-top:4px">
+            <span>Itemized Shifts in Period</span>
+            <span class="xsmall dim" id="periodShiftCount">0 shifts</span>
+          </div>
+          <div class="day-list" id="periodShiftList"></div>
+        </div>
+
+        <!-- 12-Month Yearly Breakdown -->
+        <div class="card">
+          <div class="section-label">
+            <span>Yearly Breakdown (12 Pay Periods)</span>
+            <div class="pill-row">
+              <button type="button" class="btn-xs" id="btnYearPrev">&lt;</button>
+              <span style="font-weight:800;font-size:13px;color:var(--text)" id="yearlyTableYear">2026</span>
+              <button type="button" class="btn-xs" id="btnYearNext">&gt;</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Payday</th>
+                  <th>Period</th>
+                  <th class="num">Hours</th>
+                  <th class="num">Est. Gross</th>
+                  <th class="num">Actual Net</th>
+                  <th class="num">Tax / Diff</th>
+                </tr>
+              </thead>
+              <tbody id="yearlyTableBody"></tbody>
+              <tfoot id="yearlyTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SETTINGS ==================== -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="card">
+          <div class="section-label"><span>Work Cap &amp; Appearance</span></div>
+          <div style="margin-bottom:12px">
+            <label class="field-label">Weekly Hour Cap (Rolling 7-Day Limit)</label>
+            <input type="number" id="inputWeeklyCap" min="1" max="168" step="0.5" value="40" />
+          </div>
+          <div class="switch-row">
+            <div>
+              <div style="font-weight:700;font-size:14px">Light Theme</div>
+              <div class="xsmall muted">Switch between Obsidian Dark and Crisp Light</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleLightTheme" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sebastian App Icon & PWA -->
+        <div class="card accent-card">
+          <div class="section-label">
+            <span>Sebastian App Icon &amp; Install</span>
+            <span class="badge badge-gold">PWA Ready</span>
+          </div>
+          <div class="icon-preview-grid">
+            <div class="icon-preview-box">
+              <div class="icon-rounded" id="previewRounded"></div>
+              <div class="xsmall muted">Rounded Square</div>
+            </div>
+            <div class="icon-preview-box">
+              <div class="icon-circle" id="previewCircle"></div>
+              <div class="xsmall muted">Adaptive Circle</div>
+            </div>
+          </div>
+          <p class="small muted" style="margin:0 0 12px">
+            Install Sebastian to your phone's home screen for quick fullscreen access once hosted on HTTPS (GitHub Pages or Netlify).
+          </p>
+          <button type="button" class="btn-gold btn-block" id="btnInstallPwa" style="margin-bottom:12px">Install Sebastian</button>
+          <div id="installGuideBox" class="hidden" style="background:var(--bg-elev);border:1px solid var(--border-subtle);border-radius:10px;padding:10px;font-size:12.5px;margin-bottom:12px"></div>
+
+          <div class="section-label" style="margin-top:6px"><span>Download Static PWA Files</span></div>
+          <div class="pill-row">
+            <button type="button" class="btn-sm" id="dlIndexHtml">index.html</button>
+            <button type="button" class="btn-sm" id="dlIcon192">icon-192.png</button>
+            <button type="button" class="btn-sm" id="dlIcon512">icon-512.png</button>
+            <button type="button" class="btn-sm" id="dlManifest">manifest.json</button>
+            <button type="button" class="btn-sm" id="dlSwJs">sw.js</button>
+          </div>
+        </div>
+
+        <!-- JSON Backup & Restore -->
+        <div class="card">
+          <div class="section-label"><span>JSON Backup &amp; Restore</span></div>
+          <p class="small muted" style="margin:0 0 12px">
+            All changes auto-save on this device. Export a JSON backup before switching devices or clearing browser storage.
+          </p>
+          <div class="grid-2">
+            <button type="button" class="btn-outline-gold" id="btnExportJson">Export JSON</button>
+            <button type="button" id="btnImportJson">Import JSON</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+          <div class="section-label"><span>Data Management</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button type="button" class="btn-outline-gold btn-block" id="btnReseedNovDec">Re-apply Nov 16–Dec 15, 2026 Data</button>
+            <button type="button" class="btn-block" id="btnClearPlanned">Clear All Planned Shifts</button>
+            <button type="button" class="btn-danger btn-block" id="btnClearAll">Clear All Shifts &amp; Salaries</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="work">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Work Hours</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="calendar">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Calendar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="salary">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M16 14h2"/></svg>
+        <span>Salary &amp; Pay</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SHIFT MODAL ==================== -->
+  <div class="modal-backdrop" id="shiftModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalDateHeading">Shift Entry</div>
+          <div class="xsmall muted" id="modalDateSub"></div>
+        </div>
+        <button type="button" class="btn-sm" id="btnCloseShiftModal">✕</button>
+      </div>
+
+      <!-- Existing shifts on this day -->
+      <div id="modalExistingWrap" class="hidden" style="margin-bottom:12px">
+        <div class="section-label" style="margin-bottom:6px">
+          <span>Logged on This Date</span>
+          <button type="button" class="btn-xs btn-outline-gold" id="btnNewShiftSameDay">+ New Shift</button>
+        </div>
+        <div id="modalExistingList"></div>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Status Toggle -->
+      <div class="seg-control">
+        <button type="button" class="seg-btn active" id="segStatusWorked">Worked</button>
+        <button type="button" class="seg-btn" id="segStatusPlanned">Planned</button>
+      </div>
+
+      <!-- Entry Mode Toggle -->
+      <div class="seg-control">
+        <button type="button" class="seg-btn active" id="segModeQuick">Quick Hours</button>
+        <button type="button" class="seg-btn" id="segModeTime">Shift Time</button>
+      </div>
+
+      <!-- Quick Hours Fields -->
+      <div id="quickModeFields">
+        <div class="pill-row" style="margin-bottom:10px">
+          <button type="button" class="chip-btn shift-preset" data-mins="240">4h</button>
+          <button type="button" class="chip-btn shift-preset" data-mins="300">5h</button>
+          <button type="button" class="chip-btn shift-preset" data-mins="330">5.5h</button>
+          <button type="button" class="chip-btn shift-preset" data-mins="360">6h</button>
+          <button type="button" class="chip-btn shift-preset" data-mins="480">8h</button>
+        </div>
+        <div class="grid-3" style="margin-bottom:10px">
+          <div>
+            <label class="field-label">Hours</label>
+            <input type="number" id="mHours" min="0" max="24" value="5" />
+          </div>
+          <div>
+            <label class="field-label">Minutes</label>
+            <input type="number" id="mMins" min="0" max="59" value="30" />
+          </div>
+          <div>
+            <label class="field-label">Decimal</label>
+            <input type="number" id="mDecimal" min="0" max="24" step="0.25" value="5.5" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Shift Time Fields -->
+      <div id="timeModeFields" class="hidden">
+        <div class="grid-3" style="margin-bottom:10px">
+          <div>
+            <label class="field-label">Start</label>
+            <input type="time" id="mStartTime" value="14:00" />
+          </div>
+          <div>
+            <label class="field-label">End</label>
+            <input type="time" id="mEndTime" value="19:30" />
+          </div>
+          <div>
+            <label class="field-label">Break (min)</label>
+            <input type="number" id="mBreakMins" min="0" max="300" value="0" />
+          </div>
+        </div>
+        <div class="xsmall muted" id="mTimeCalcPreview" style="margin-bottom:10px">Calculated: 5h 30m</div>
+      </div>
+
+      <!-- Custom Pay Overrides -->
+      <div class="grid-2" style="margin-bottom:8px">
+        <div>
+          <label class="field-label">Custom Wage (Optional)</label>
+          <input type="number" id="mCustomWage" placeholder="Uses default" min="0" />
+        </div>
+        <div>
+          <label class="field-label">Custom Train Fee (Optional)</label>
+          <div style="display:flex;gap:6px">
+            <input type="number" id="mCustomTrain" placeholder="Uses default" min="0" />
+            <button type="button" class="btn-xs" id="btnZeroTrain" title="Set train fee to 0">0</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px">
+        <label class="field-label">Note (Optional)</label>
+        <input type="text" id="mNote" placeholder="e.g., 1h early leave, holiday shift" />
+      </div>
+
+      <!-- Live Rolling 7-Day Impact Preview -->
+      <div id="mImpactPreview" class="alert-box" style="margin-bottom:12px"></div>
+
+      <div class="grid-2">
+        <button type="button" class="btn-danger hidden" id="btnDeleteShift">Delete Shift</button>
+        <button type="button" class="btn-gold" id="btnSaveShift" style="grid-column:span 2">Save Shift</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMPORT CHOICE MODAL ==================== -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">Import Backup JSON</div>
+        <button type="button" class="btn-sm" id="btnCloseImportModal">✕</button>
+      </div>
+      <p class="small muted" id="importSummaryText" style="margin-top:0"></p>
+      <div class="grid-2">
+        <button type="button" class="btn-outline-gold" id="btnImportMerge">Merge Data</button>
+        <button type="button" class="btn-gold" id="btnImportReplace">Replace All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= STORAGE & STATE ================= */
+      const STORAGE_KEY = 'sebastian_steward_v1';
+      const LEGACY_KEYS = ['work_time_calc_v3', 'work_time_calc_v2', 'work_time_calc_v1', 'sebastian_app_state'];
+      const SEED_FLAG = 'seeded_nov16_dec15_2026_v1';
+      const BLANK_RATE_MIGRATION = 'blank_default_rates_v1';
+
+      const DEFAULT_SETTINGS = {
+        weeklyCapHours: 40,
+        defaultWage: null,
+        defaultTrainFee: null,
+        currency: '¥',
+        theme: 'dark',
+        includePlannedInSalary: false
+      };
+
+      let state = {
+        settings: Object.assign({}, DEFAULT_SETTINGS),
+        shifts: [],
+        actualSalaries: {},
+        meta: {}
+      };
+
+      /* ================= PURE LOCAL DATE HELPERS ================= */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function formatYMD(d) {
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+      function parseYMD(str) {
+        const parts = String(str || '').split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return new Date();
+        return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+      }
+      function addDays(ymd, delta) {
+        const d = parseYMD(ymd);
+        d.setDate(d.getDate() + delta);
+        return formatYMD(d);
+      }
+      function todayYMD() {
+        const now = new Date();
+        return formatYMD(new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0));
+      }
+      const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      function fmtDateShort(ymd) {
+        const d = parseYMD(ymd);
+        return WEEKDAYS_SHORT[d.getDay()] + ', ' + MONTHS_SHORT[d.getMonth()] + ' ' + d.getDate();
+      }
+      function fmtDateMed(ymd) {
+        const d = parseYMD(ymd);
+        return MONTHS_SHORT[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+      }
+      function fmtHours(mins) {
+        const sign = mins < 0 ? '-' : '';
+        const abs = Math.round(Math.abs(mins));
+        const h = Math.floor(abs / 60);
+        const m = abs % 60;
+        return sign + h + 'h ' + m + 'm';
+      }
+      function fmtHoursCompact(mins) {
+        const h = mins / 60;
+        if (Number.isInteger(h)) return h + 'h';
+        return (Math.round(h * 10) / 10) + 'h';
+      }
+      function fmtMoney(amount) {
+        if (amount === null || amount === undefined || isNaN(amount)) return '—';
+        const cur = (state.settings.currency || '¥').trim() || '¥';
+        const neg = amount < 0 ? '-' : '';
+        return neg + cur + Math.round(Math.abs(amount)).toLocaleString('en-US');
+      }
+      function uid() {
+        return 'sh_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      /* ================= 16th-15th PAY PERIOD MATH ================= */
+      // A period ID "YYYY-MM" represents the payday month (e.g. "2026-12" = Nov 16, 2026 to Dec 15, 2026, paid Dec 31, 2026)
+      function getPeriodIdForDate(ymd) {
+        const d = parseYMD(ymd);
+        let y = d.getFullYear();
+        let m = d.getMonth() + 1; // 1..12
+        if (d.getDate() >= 16) {
+          m += 1;
+          if (m > 12) { m = 1; y += 1; }
+        }
+        return y + '-' + pad2(m);
+      }
+      function getPeriodInfo(periodId) {
+        const parts = periodId.split('-').map(Number);
+        const endY = parts[0];
+        const endM = parts[1]; // 1..12
+        let startY = endY;
+        let startM = endM - 1;
+        if (startM < 1) { startM = 12; startY -= 1; }
+        const startYMD = startY + '-' + pad2(startM) + '-16';
+        const endYMD = endY + '-' + pad2(endM) + '-15';
+        const lastDay = new Date(endY, endM, 0).getDate();
+        const paydayYMD = endY + '-' + pad2(endM) + '-' + pad2(lastDay);
+        return {
+          id: periodId,
+          startYMD: startYMD,
+          endYMD: endYMD,
+          paydayYMD: paydayYMD,
+          payYear: endY,
+          payMonth: endM,
+          label: MONTHS_SHORT[startM - 1] + ' 16 – ' + MONTHS_SHORT[endM - 1] + ' 15, ' + endY,
+          shortLabel: MONTHS_SHORT[startM - 1] + ' 16–' + MONTHS_SHORT[endM - 1] + ' 15'
+        };
+      }
+      function shiftPeriodId(periodId, deltaMonths) {
+        const parts = periodId.split('-').map(Number);
+        const d = new Date(parts[0], parts[1] - 1 + deltaMonths, 1);
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+      }
+      function isLastDayOfMonth(ymd) {
+        const d = parseYMD(ymd);
+        const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        return d.getDate() === last;
+      }
+
+      /* ================= NOV 16 – DEC 15, 2026 SEED DATA ================= */
+      function buildNovDec2026Shifts() {
+        const list = [];
+        let cur = '2026-11-16';
+        while (cur <= '2026-12-15') {
+          const dow = parseYMD(cur).getDay();
+          const isWeekday = dow >= 1 && dow <= 5;
+          if (isWeekday && cur !== '2026-11-18') {
+            const isEarly = cur === '2026-11-20';
+            list.push({
+              id: 'seed_' + cur,
+              date: cur,
+              minutes: isEarly ? 270 : 330,
+              status: 'worked',
+              mode: 'quick',
+              startTime: '',
+              endTime: '',
+              breakMinutes: 0,
+              customWage: null,
+              customTrainFee: null,
+              note: isEarly ? '1h early leave' : ''
+            });
+          }
+          cur = addDays(cur, 1);
+        }
+        return list;
+      }
+
+      /* ================= LOAD / SAVE ================= */
+      let toastTimer = null;
+      function showSavedToast(msg) {
+        const el = document.getElementById('saveToast');
+        if (!el) return;
+        el.textContent = msg || 'Saved ✓';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      function safeReadStorage(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveState(silent) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (!silent) showSavedToast('Saved ✓');
+      }
+
+      function loadState() {
+        let loaded = safeReadStorage(STORAGE_KEY);
+        if (!loaded) {
+          for (let i = 0; i < LEGACY_KEYS.length; i++) {
+            const leg = safeReadStorage(LEGACY_KEYS[i]);
+            if (leg && typeof leg === 'object') {
+              loaded = leg;
+              break;
+            }
+          }
+        }
+        if (loaded && typeof loaded === 'object') {
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, loaded.settings || {});
+          state.shifts = Array.isArray(loaded.shifts) ? loaded.shifts.map(normalizeShift) : [];
+          state.actualSalaries = (loaded.actualSalaries && typeof loaded.actualSalaries === 'object') ? loaded.actualSalaries : {};
+          state.meta = (loaded.meta && typeof loaded.meta === 'object') ? loaded.meta : {};
+        }
+
+        // Blank default rates one-time migration if old placeholder 1200/500 existed
+        if (!state.meta[BLANK_RATE_MIGRATION]) {
+          if (state.settings.defaultWage === 1200) state.settings.defaultWage = null;
+          if (state.settings.defaultTrainFee === 500) state.settings.defaultTrainFee = null;
+          state.meta[BLANK_RATE_MIGRATION] = true;
+        }
+
+        // One-time seed Nov 16 - Dec 15, 2026
+        if (!state.meta[SEED_FLAG]) {
+          state.shifts = buildNovDec2026Shifts();
+          state.meta[SEED_FLAG] = true;
+        }
+
+        saveState(true);
+      }
+
+      function normalizeShift(s) {
+        return {
+          id: s.id || uid(),
+          date: s.date || todayYMD(),
+          minutes: Math.max(0, Math.round(Number(s.minutes) || 0)),
+          status: s.status === 'planned' ? 'planned' : 'worked',
+          mode: s.mode === 'time' ? 'time' : 'quick',
+          startTime: s.startTime || '',
+          endTime: s.endTime || '',
+          breakMinutes: Math.max(0, Number(s.breakMinutes) || 0),
+          customWage: (s.customWage !== null && s.customWage !== undefined && s.customWage !== '') ? Number(s.customWage) : null,
+          customTrainFee: (s.customTrainFee !== null && s.customTrainFee !== undefined && s.customTrainFee !== '') ? Number(s.customTrainFee) : null,
+          note: s.note || ''
+        };
+      }
+
+      /* ================= CORE CALCULATIONS ================= */
+      function getCapMinutes() {
+        const capH = Number(state.settings.weeklyCapHours);
+        return Math.round((capH > 0 ? capH : 40) * 60);
+      }
+
+      function getShiftsOnDate(ymd, list) {
+        const src = list || state.shifts;
+        return src.filter((s) => s.date === ymd);
+      }
+
+      function getMinutesInRange(startYMD, endYMD, list, statusFilter) {
+        const src = list || state.shifts;
+        let worked = 0;
+        let planned = 0;
+        const daysSet = new Set();
+        for (let i = 0; i < src.length; i++) {
+          const s = src[i];
+          if (s.date >= startYMD && s.date <= endYMD) {
+            if (statusFilter && s.status !== statusFilter) continue;
+            if (s.status === 'planned') planned += s.minutes;
+            else worked += s.minutes;
+            if (s.minutes > 0) daysSet.add(s.date);
+          }
+        }
+        return { worked, planned, total: worked + planned, daysCount: daysSet.size };
+      }
+
+      function computeShiftPay(shift) {
+        const wage = shift.customWage !== null ? shift.customWage : state.settings.defaultWage;
+        const train = shift.customTrainFee !== null ? shift.customTrainFee : state.settings.defaultTrainFee;
+        const wagePay = (wage !== null && !isNaN(wage)) ? (shift.minutes / 60) * wage : null;
+        const trainPay = (train !== null && !isNaN(train)) ? train : null;
+        if (wagePay === null && trainPay === null) return { wagePay: null, trainPay: null, total: null, hasAny: false };
+        const w = wagePay || 0;
+        const t = trainPay || 0;
+        return { wagePay: wagePay, trainPay: trainPay, total: w + t, hasAny: true };
+      }
+
+      function computeRangePay(startYMD, endYMD, includePlanned) {
+        let wageSum = 0, trainSum = 0, hasWage = false, hasTrain = false, mins = 0, count = 0;
+        const matched = [];
+        for (let i = 0; i < state.shifts.length; i++) {
+          const s = state.shifts[i];
+          if (s.date >= startYMD && s.date <= endYMD) {
+            if (!includePlanned && s.status === 'planned') continue;
+            matched.push(s);
+            count++;
+            mins += s.minutes;
+            const p = computeShiftPay(s);
+            if (p.wagePay !== null) { wageSum += p.wagePay; hasWage = true; }
+            if (p.trainPay !== null) { trainSum += p.trainPay; hasTrain = true; }
+          }
+        }
+        const hasAny = hasWage || hasTrain;
+        return {
+          shifts: matched.sort((a, b) => a.date.localeCompare(b.date)),
+          count,
+          minutes: mins,
+          wagePay: hasWage ? wageSum : null,
+          trainPay: hasTrain ? trainSum : null,
+          total: hasAny ? (wageSum + trainSum) : null,
+          hasAny
+        };
+      }
+
+      // Find all over-cap 7-day rolling windows overlapping [rangeStart..rangeEnd]
+      function findOverlappingOverages(rangeStart, rangeEnd, list) {
+        const src = list || state.shifts;
+        const cap = getCapMinutes();
+        const scanStart = addDays(rangeStart, -6);
+        const scanEnd = rangeEnd;
+        const overages = [];
+        let cur = scanStart;
+        while (cur <= scanEnd) {
+          const wEnd = addDays(cur, 6);
+          const stats = getMinutesInRange(cur, wEnd, src);
+          if (stats.total > cap) {
+            overages.push({
+              startYMD: cur,
+              endYMD: wEnd,
+              total: stats.total,
+              overage: stats.total - cap
+            });
+          }
+          cur = addDays(cur, 1);
+        }
+        return overages;
+      }
+
+      // Build Set of all dates belonging to ANY over-cap 7-day rolling window (for calendar red dots)
+      function getAllOverCapDatesSet() {
+        const cap = getCapMinutes();
+        const overDates = new Set();
+        const uniqueDates = Array.from(new Set(state.shifts.map((s) => s.date))).sort();
+        const checkedStarts = new Set();
+        for (let i = 0; i < uniqueDates.length; i++) {
+          const d = uniqueDates[i];
+          for (let offset = -6; offset <= 0; offset++) {
+            const wStart = addDays(d, offset);
+            if (checkedStarts.has(wStart)) continue;
+            checkedStarts.add(wStart);
+            const wEnd = addDays(wStart, 6);
+            const stats = getMinutesInRange(wStart, wEnd);
+            if (stats.total > cap) {
+              for (let k = 0; k < 7; k++) overDates.add(addDays(wStart, k));
+            }
+          }
+        }
+        return overDates;
+      }
+
+      /* ================= UI NAVIGATION STATE ================= */
+      let activeTab = 'work';
+      let anchorDate = todayYMD();
+      let calViewYear = parseYMD(anchorDate).getFullYear();
+      let calViewMonth = parseYMD(anchorDate).getMonth(); // 0..11
+      let calSelectedDate = anchorDate;
+      let paintMode = false;
+      let activePeriodId = getPeriodIdForDate(anchorDate);
+      let yearlyTableYear = parseYMD(anchorDate).getFullYear();
+
+      // Modal state
+      let modalDate = anchorDate;
+      let editingShiftId = null;
+      let modalStatus = 'worked';
+      let modalMode = 'quick';
+      let pendingImportData = null;
+      let deferredInstallPrompt = null;
+
+      /* ================= SEBASTIAN SVG ICON MARKUP ================= */
+      function getSebastianSvg(size) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}">
+          <defs>
+            <radialGradient id="sebBg" cx="50%" cy="46%" r="65%">
+              <stop offset="0%" stop-color="#1c2338"/>
+              <stop offset="100%" stop-color="#0c101a"/>
+            </radialGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#sebBg)"/>
+          <rect x="10" y="10" width="100" height="100" rx="22" fill="none" stroke="#e8c360" stroke-opacity="0.24" stroke-width="1.5"/>
+          <circle cx="60" cy="24.5" r="5.5" fill="none" stroke="#e8c360" stroke-width="2.4"/>
+          <rect x="56.5" y="29" width="7" height="6.5" rx="1.5" fill="#e8c360"/>
+          <circle cx="60" cy="59" r="24.5" fill="#0e121e" stroke="#e8c360" stroke-width="3"/>
+          <circle cx="60" cy="59" r="20.6" fill="none" stroke="#e8c360" stroke-opacity="0.35" stroke-width="0.9"/>
+          <line x1="60" y1="39.5" x2="60" y2="44.2" stroke="#e8c360" stroke-width="2" stroke-linecap="round"/>
+          <line x1="60" y1="73.8" x2="60" y2="78.5" stroke="#e8c360" stroke-width="2" stroke-linecap="round"/>
+          <line x1="40.5" y1="59" x2="45.2" y2="59" stroke="#e8c360" stroke-width="2" stroke-linecap="round"/>
+          <line x1="74.8" y1="59" x2="79.5" y2="59" stroke="#e8c360" stroke-width="2" stroke-linecap="round"/>
+          <line x1="60" y1="59" x2="60" y2="45.5" stroke="#f7df98" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="60" y1="59" x2="69.5" y2="64.2" stroke="#f7df98" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="60" cy="59" r="2.6" fill="#f7df98"/>
+          <polygon points="59,94 47.5,89 47.5,99" fill="#e8c360"/>
+          <polygon points="61,94 72.5,89 72.5,99" fill="#e8c360"/>
+          <circle cx="60" cy="94" r="3" fill="#f7df98" stroke="#0e111b" stroke-width="1"/>
+        </svg>`;
+      }
+
+      /* ================= THEME ================= */
+      function applyTheme() {
+        const isLight = state.settings.theme === 'light';
+        document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', isLight ? '#f4f5f8' : '#0e111b');
+        const toggle = document.getElementById('toggleLightTheme');
+        if (toggle) toggle.checked = isLight;
+      }
+
+      /* ================= RENDER TAB 1: WORK HOURS ================= */
+      function renderWorkTab() {
+        const startYMD = addDays(anchorDate, -6);
+        const endYMD = anchorDate;
+        const tomorrowYMD = addDays(anchorDate, 1);
+        const capMins = getCapMinutes();
+        const tYMD = todayYMD();
+
+        document.getElementById('anchorDateInput').value = anchorDate;
+        document.getElementById('workRangeBadge').textContent =
+          MONTHS_SHORT[parseYMD(startYMD).getMonth()] + ' ' + parseYMD(startYMD).getDate() +
+          ' – ' +
+          MONTHS_SHORT[parseYMD(endYMD).getMonth()] + ' ' + parseYMD(endYMD).getDate();
+        document.getElementById('workCapLabel').textContent = (capMins / 60) + 'h Cap';
+
+        const stats = getMinutesInRange(startYMD, endYMD);
+        const remaining = capMins - stats.total;
+        const pct = Math.min(100, Math.round((stats.total / capMins) * 100));
+
+        const heroVal = document.getElementById('workHeroValue');
+        const heroSub = document.getElementById('workHeroSub');
+        const bar = document.getElementById('workProgressFill');
+
+        heroVal.className = 'hero-value';
+        bar.className = 'progress-fill';
+
+        if (remaining < 0) {
+          heroSub.textContent = 'Over limit in this 7-day window';
+          heroVal.textContent = '+' + fmtHours(Math.abs(remaining)) + ' over';
+          heroVal.classList.add('status-red');
+          bar.classList.add('fill-red');
+        } else if (remaining <= 240) {
+          heroSub.textContent = 'Remaining in this 7-day window (near cap)';
+          heroVal.textContent = fmtHours(remaining);
+          heroVal.classList.add('status-amber');
+          bar.classList.add('fill-amber');
+        } else {
+          heroSub.textContent = 'Remaining in this 7-day window';
+          heroVal.textContent = fmtHours(remaining);
+          heroVal.classList.add('status-green');
+          bar.classList.add('fill-green');
+        }
+        bar.style.width = pct + '%';
+
+        document.getElementById('workTotalHours').textContent = fmtHours(stats.total);
+        const splitNote = document.getElementById('workSplitNote');
+        if (stats.planned > 0) {
+          splitNote.classList.remove('hidden');
+          splitNote.textContent = 'Includes ' + fmtHours(stats.worked) + ' worked + ' + fmtHours(stats.planned) + ' planned.';
+        } else {
+          splitNote.classList.add('hidden');
+        }
+
+        document.getElementById('workDaysLogged').textContent = stats.daysCount + ' / 7';
+        const unlogged = Math.max(1, 7 - stats.daysCount);
+        document.getElementById('workDailyPace').textContent = remaining > 0 ? fmtHours(remaining / unlogged) + '/d' : '0h 0m';
+
+        const winPay = computeRangePay(startYMD, endYMD, true);
+        document.getElementById('workWindowPay').textContent = winPay.hasAny ? fmtMoney(winPay.total) : 'Set rates';
+
+        // Overlapping window alert
+        const overages = findOverlappingOverages(startYMD, endYMD);
+        const alertEl = document.getElementById('workOverlapAlert');
+        if (overages.length > 0) {
+          alertEl.className = 'alert-box alert-red';
+          let html = '<div style="font-weight:700;color:var(--red)">⚠ Rolling 7-Day Limit Exceeded</div>';
+          overages.slice(0, 3).forEach((ov) => {
+            html += `<div class="alert-row">
+              <span><b>${fmtDateShort(ov.startYMD)} – ${fmtDateShort(ov.endYMD)}</b>: ${fmtHours(ov.total)} (+${fmtHours(ov.overage)} over)</span>
+              <button type="button" class="btn-xs btn-danger jump-window-btn" data-end="${ov.endYMD}">Jump</button>
+            </div>`;
+          });
+          alertEl.innerHTML = html;
+          alertEl.querySelectorAll('.jump-window-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              anchorDate = btn.getAttribute('data-end');
+              renderAll();
+            });
+          });
+        } else {
+          alertEl.className = 'hidden';
+          alertEl.innerHTML = '';
+        }
+
+        // Tomorrow Forecast Card (Window ending on anchorDate + 1)
+        const tomWinStart = addDays(tomorrowYMD, -6); // = anchorDate - 5
+        const tomStatsNoTom = getMinutesInRange(tomWinStart, anchorDate);
+        const tomOwnStats = getMinutesInRange(tomorrowYMD, tomorrowYMD);
+        const basicAvail = capMins - tomStatsNoTom.total - tomOwnStats.total;
+
+        // Check future overlapping windows containing tomorrowYMD
+        let tightestAvail = basicAvail;
+        let tightestWin = null;
+        for (let offset = 1; offset <= 6; offset++) {
+          const wEnd = addDays(tomorrowYMD, offset);
+          const wStart = addDays(wEnd, -6);
+          const wStats = getMinutesInRange(wStart, wEnd);
+          const availInThis = capMins - wStats.total;
+          if (availInThis < tightestAvail) {
+            tightestAvail = availInThis;
+            tightestWin = { startYMD: wStart, endYMD: wEnd, total: wStats.total };
+          }
+        }
+
+        document.getElementById('tomorrowCardTitle').textContent =
+          (anchorDate === tYMD) ? 'Hours Left for Tomorrow' : 'Hours Left for Next Day';
+        document.getElementById('tomorrowDateBadge').textContent = fmtDateShort(tomorrowYMD);
+
+        const tomValEl = document.getElementById('tomorrowAvailableVal');
+        tomValEl.className = 'hero-value';
+        tomValEl.style.fontSize = '26px';
+        if (tightestAvail <= 0) {
+          tomValEl.textContent = tightestAvail === 0 ? '0h 0m' : fmtHours(tightestAvail) + ' over';
+          tomValEl.classList.add('status-red');
+        } else if (tightestAvail <= 240) {
+          tomValEl.textContent = fmtHours(tightestAvail);
+          tomValEl.classList.add('status-amber');
+        } else {
+          tomValEl.textContent = fmtHours(tightestAvail);
+          tomValEl.classList.add('status-green');
+        }
+
+        const dropOffStats = getMinutesInRange(startYMD, startYMD);
+        let dropText = `Drops off tomorrow (${fmtDateShort(startYMD)}): <b>${fmtHours(dropOffStats.total)}</b>`;
+        if (tomOwnStats.total > 0) {
+          dropText += ` · Already logged on ${fmtDateShort(tomorrowYMD)}: <b>${fmtHours(tomOwnStats.total)}</b>`;
+        }
+        document.getElementById('tomorrowDropoffText').innerHTML = dropText;
+
+        const warnEl = document.getElementById('tomorrowTighterWarn');
+        if (tightestWin) {
+          warnEl.innerHTML = `<span style="color:var(--amber)">⚠ Future shifts in <b>${fmtDateShort(tightestWin.startYMD)} – ${fmtDateShort(tightestWin.endYMD)}</b> tighten tomorrow's safe cap from ${fmtHours(Math.max(0, basicAvail))} to <b>${fmtHours(Math.max(0, tightestAvail))}</b>.</span>`;
+        } else {
+          warnEl.innerHTML = '';
+        }
+
+        // 7-Day Breakdown List
+        const listEl = document.getElementById('workDayList');
+        listEl.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const dStr = addDays(startYMD, i);
+          const dayShifts = getShiftsOnDate(dStr);
+          const mins = dayShifts.reduce((a, b) => a + b.minutes, 0);
+          const hasPlan = dayShifts.some((s) => s.status === 'planned');
+          const hasWork = dayShifts.some((s) => s.status === 'worked');
+          const dayPayObj = computeRangePay(dStr, dStr, true);
+
+          const row = document.createElement('div');
+          row.className = 'day-row' + (dStr === tYMD ? ' is-today' : '');
+
+          let badges = '';
+          if (i === 0) badges += '<span class="badge badge-amber">Drops off tomorrow</span>';
+          if (i === 6) badges += '<span class="badge badge-gold">Last Day</span>';
+          if (dStr === tYMD) badges += '<span class="badge badge-green">Today</span>';
+          if (hasPlan && !hasWork) badges += '<span class="badge badge-plan">Planned</span>';
+          else if (hasPlan && hasWork) badges += '<span class="badge badge-blue">Mixed</span>';
+
+          const notes = dayShifts.map((s) => s.note).filter(Boolean).join(' · ');
+          const shiftCountTxt = dayShifts.length > 1 ? `${dayShifts.length} shifts` : (dayShifts.length === 1 ? (dayShifts[0].mode === 'time' ? `${dayShifts[0].startTime}–${dayShifts[0].endTime}` : 'Logged') : 'No shift');
+
+          const showCustomize = (dStr === tYMD || i === 6);
+
+          row.innerHTML = `
+            <div class="day-left">
+              <div class="day-title">
+                <span>${fmtDateShort(dStr)}</span>
+                ${badges}
+              </div>
+              <div class="day-sub">
+                <span>${shiftCountTxt}</span>
+                ${notes ? '<span>· ' + escapeHtml(notes) + '</span>' : ''}
+              </div>
+            </div>
+            <div class="day-right">
+              <div>
+                <div class="day-hours ${mins === 0 ? 'dim' : ''}">${mins > 0 ? fmtHours(mins) : '0h'}</div>
+                ${dayPayObj.hasAny && mins > 0 ? `<div class="day-pay">${fmtMoney(dayPayObj.total)}</div>` : ''}
+              </div>
+              ${showCustomize ? `<button type="button" class="btn-xs btn-outline-gold customize-day-btn" data-date="${dStr}">Customize</button>` : ''}
+            </div>
+          `;
+
+          row.addEventListener('click', () => openShiftModal(dStr));
+          const cBtn = row.querySelector('.customize-day-btn');
+          if (cBtn) {
+            cBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openShiftModal(dStr);
+            });
+          }
+          listEl.appendChild(row);
+        }
+
+        // Tomorrow Preview Row
+        const tomWrap = document.getElementById('tomorrowPreviewContainer');
+        const tomShifts = getShiftsOnDate(tomorrowYMD);
+        const tomMins = tomShifts.reduce((a, b) => a + b.minutes, 0);
+        const tomPayObj = computeRangePay(tomorrowYMD, tomorrowYMD, true);
+        tomWrap.innerHTML = `
+          <div class="day-row is-tomorrow" id="tomorrowPreviewRow">
+            <div class="day-left">
+              <div class="day-title">
+                <span>${fmtDateShort(tomorrowYMD)}</span>
+                <span class="badge badge-blue">Tomorrow Preview</span>
+              </div>
+              <div class="day-sub">${tomShifts.length ? tomShifts.length + ' shift(s) scheduled' : 'Tap to pre-log or plan tomorrow'}</div>
+            </div>
+            <div class="day-right">
+              <div>
+                <div class="day-hours ${tomMins === 0 ? 'dim' : ''}">${tomMins > 0 ? fmtHours(tomMins) : '+ Plan'}</div>
+                ${tomPayObj.hasAny && tomMins > 0 ? `<div class="day-pay">${fmtMoney(tomPayObj.total)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('tomorrowPreviewRow').addEventListener('click', () => openShiftModal(tomorrowYMD, null, 'planned'));
+      }
+
+      /* ================= RENDER TAB 2: CALENDAR ================= */
+      function renderCalendarTab() {
+        document.getElementById('calMonthTitle').textContent = MONTHS_LONG[calViewMonth] + ' ' + calViewYear;
+        const tYMD = todayYMD();
+        const rangeStart = calSelectedDate;
+        const rangeEnd = addDays(calSelectedDate, 6);
+        const overCapSet = getAllOverCapDatesSet();
+
+        // Build Mon-Sun calendar cells
+        const firstOfMonth = new Date(calViewYear, calViewMonth, 1, 12, 0, 0);
+        const startOffset = (firstOfMonth.getDay() + 6) % 7; // Mon=0 .. Sun=6
+        const gridStart = new Date(calViewYear, calViewMonth, 1 - startOffset, 12, 0, 0);
+
+        const gridEl = document.getElementById('calGrid');
+        gridEl.innerHTML = '';
+
+        for (let i = 0; i < 42; i++) {
+          const cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i, 12, 0, 0);
+          const ymd = formatYMD(cellDate);
+          const isOtherMonth = cellDate.getMonth() !== calViewMonth;
+          const inRange = ymd >= rangeStart && ymd <= rangeEnd;
+          const isStart = ymd === rangeStart;
+          const isToday = ymd === tYMD;
+
+          const dayShifts = getShiftsOnDate(ymd);
+          const wMins = dayShifts.filter((s) => s.status === 'worked').reduce((a, b) => a + b.minutes, 0);
+          const pMins = dayShifts.filter((s) => s.status === 'planned').reduce((a, b) => a + b.minutes, 0);
+
+          let cycleTag = '';
+          if (cellDate.getDate() === 16) cycleTag = '16·Start';
+          else if (cellDate.getDate() === 15) cycleTag = '15·Cut';
+          else if (isLastDayOfMonth(ymd)) cycleTag = 'Pay';
+
+          const cell = document.createElement('div');
+          cell.className = 'cal-cell' +
+            (isOtherMonth ? ' other-month' : '') +
+            (inRange ? ' in-range' : '') +
+            (isStart ? ' range-start' : '') +
+            (isToday ? ' is-today' : '');
+
+          let chips = '';
+          if (wMins > 0) chips += `<div class="cal-chip worked">${fmtHoursCompact(wMins)}</div>`;
+          if (pMins > 0) chips += `<div class="cal-chip planned">P ${fmtHoursCompact(pMins)}</div>`;
+
+          cell.innerHTML = `
+            <div class="cal-top">
+              <span class="cal-num">${cellDate.getDate()}</span>
+              ${overCapSet.has(ymd) ? '<span class="cal-over-dot" title="Over rolling cap"></span>' : ''}
+            </div>
+            ${cycleTag ? `<div class="cal-cycle-tag">${cycleTag}</div>` : ''}
+            <div class="cal-badges">${chips}</div>
+          `;
+
+          cell.addEventListener('click', () => {
+            if (paintMode) {
+              togglePaintShift(ymd);
+            } else {
+              calSelectedDate = ymd;
+              if (cellDate.getMonth() !== calViewMonth || cellDate.getFullYear() !== calViewYear) {
+                calViewYear = cellDate.getFullYear();
+                calViewMonth = cellDate.getMonth();
+              }
+              renderCalendarTab();
+            }
+          });
+          gridEl.appendChild(cell);
+        }
+
+        // Next 7 Days Inspector
+        const capMins = getCapMinutes();
+        const stats = getMinutesInRange(rangeStart, rangeEnd);
+        const rem = capMins - stats.total;
+        const pct = Math.min(100, Math.round((stats.total / capMins) * 100));
+
+        document.getElementById('calInspectorRange').textContent =
+          MONTHS_SHORT[parseYMD(rangeStart).getMonth()] + ' ' + parseYMD(rangeStart).getDate() +
+          ' → ' +
+          MONTHS_SHORT[parseYMD(rangeEnd).getMonth()] + ' ' + parseYMD(rangeEnd).getDate();
+
+        const remEl = document.getElementById('calInspRemaining');
+        const barEl = document.getElementById('calInspBar');
+        remEl.className = 'hero-value';
+        remEl.style.fontSize = '26px';
+        barEl.className = 'progress-fill';
+
+        if (rem < 0) {
+          remEl.textContent = '+' + fmtHours(Math.abs(rem)) + ' over';
+          remEl.classList.add('status-red');
+          barEl.classList.add('fill-red');
+        } else if (rem <= 240) {
+          remEl.textContent = fmtHours(rem);
+          remEl.classList.add('status-amber');
+          barEl.classList.add('fill-amber');
+        } else {
+          remEl.textContent = fmtHours(rem);
+          remEl.classList.add('status-green');
+          barEl.classList.add('fill-green');
+        }
+        barEl.style.width = pct + '%';
+
+        document.getElementById('calInspTotal').textContent = fmtHours(stats.total);
+        document.getElementById('calInspSplit').textContent =
+          `${fmtHours(stats.worked)} worked · ${fmtHours(stats.planned)} planned`;
+
+        const pay7 = computeRangePay(rangeStart, rangeEnd, true);
+        document.getElementById('calInspPay').textContent = pay7.hasAny ? fmtMoney(pay7.total) : 'Set rates';
+
+        // Past planned confirm button
+        const pastPlanned = state.shifts.filter((s) => s.status === 'planned' && s.date <= tYMD);
+        const btnConfPast = document.getElementById('btnConfirmPastPlanned');
+        const noPastLbl = document.getElementById('calNoPastPlanned');
+        if (pastPlanned.length > 0) {
+          btnConfPast.classList.remove('hidden');
+          btnConfPast.textContent = `✓ Confirm ${pastPlanned.length} Past Planned`;
+          noPastLbl.classList.add('hidden');
+        } else {
+          btnConfPast.classList.add('hidden');
+          noPastLbl.classList.remove('hidden');
+        }
+
+        // Overlapping window alerts for the forward 7-day range
+        const overages = findOverlappingOverages(rangeStart, rangeEnd);
+        const calAlert = document.getElementById('calOverlapAlert');
+        if (overages.length > 0) {
+          calAlert.className = 'alert-box alert-red';
+          let html = '<div style="font-weight:700;color:var(--red)">⚠ Overlapping 7-Day Window Over Cap</div>';
+          overages.slice(0, 3).forEach((ov) => {
+            html += `<div class="alert-row">
+              <span><b>${fmtDateShort(ov.startYMD)} – ${fmtDateShort(ov.endYMD)}</b>: ${fmtHours(ov.total)} (+${fmtHours(ov.overage)})</span>
+              <button type="button" class="btn-xs btn-danger cal-inspect-btn" data-start="${ov.startYMD}">Inspect</button>
+            </div>`;
+          });
+          calAlert.innerHTML = html;
+          calAlert.querySelectorAll('.cal-inspect-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              calSelectedDate = b.getAttribute('data-start');
+              const d = parseYMD(calSelectedDate);
+              calViewYear = d.getFullYear();
+              calViewMonth = d.getMonth();
+              renderCalendarTab();
+            });
+          });
+        } else {
+          calAlert.className = 'hidden';
+          calAlert.innerHTML = '';
+        }
+
+        // 7-day inspector list
+        const inspList = document.getElementById('calInspectorList');
+        inspList.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const dStr = addDays(rangeStart, i);
+          const dayShifts = getShiftsOnDate(dStr);
+          const mins = dayShifts.reduce((a, b) => a + b.minutes, 0);
+          const plannedOnDay = dayShifts.filter((s) => s.status === 'planned');
+          const dayPay = computeRangePay(dStr, dStr, true);
+
+          const row = document.createElement('div');
+          row.className = 'day-row' + (dStr === tYMD ? ' is-today' : '');
+          row.innerHTML = `
+            <div class="day-left">
+              <div class="day-title">
+                <span>${fmtDateShort(dStr)}</span>
+                ${i === 0 ? '<span class="badge badge-gold">Start</span>' : ''}
+                ${plannedOnDay.length ? '<span class="badge badge-plan">Planned</span>' : ''}
+              </div>
+              <div class="day-sub">
+                ${dayShifts.length ? dayShifts.map((s) => (s.status === 'planned' ? 'Plan ' : '') + fmtHours(s.minutes)).join(' + ') : 'No shift'}
+              </div>
+            </div>
+            <div class="day-right">
+              <div>
+                <div class="day-hours ${mins === 0 ? 'dim' : ''}">${mins > 0 ? fmtHours(mins) : '0h'}</div>
+                ${dayPay.hasAny && mins > 0 ? `<div class="day-pay">${fmtMoney(dayPay.total)}</div>` : ''}
+              </div>
+              ${plannedOnDay.length ? `<button type="button" class="btn-xs btn-green confirm-day-btn" data-date="${dStr}">✓ Confirm</button>` : `<button type="button" class="btn-xs" data-date="${dStr}">+ Add</button>`}
+            </div>
+          `;
+          row.addEventListener('click', () => openShiftModal(dStr, null, dStr > tYMD ? 'planned' : 'worked'));
+          const confBtn = row.querySelector('.confirm-day-btn');
+          if (confBtn) {
+            confBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              state.shifts.forEach((s) => {
+                if (s.date === dStr && s.status === 'planned') s.status = 'worked';
+              });
+              saveState();
+              renderAll();
+            });
+          }
+          inspList.appendChild(row);
+        }
+      }
+
+      function togglePaintShift(ymd) {
+        const existingPlanned = state.shifts.filter((s) => s.date === ymd && s.status === 'planned');
+        if (existingPlanned.length > 0) {
+          state.shifts = state.shifts.filter((s) => !(s.date === ymd && s.status === 'planned'));
+        } else {
+          const h = Math.max(0, Number(document.getElementById('paintHours').value) || 0);
+          const m = Math.max(0, Number(document.getElementById('paintMins').value) || 0);
+          const mins = Math.round(h * 60 + m);
+          if (mins <= 0) return;
+          const trRaw = document.getElementById('paintTrain').value;
+          state.shifts.push(normalizeShift({
+            date: ymd,
+            minutes: mins,
+            status: 'planned',
+            mode: 'quick',
+            customTrainFee: trRaw !== '' ? Number(trRaw) : null
+          }));
+        }
+        saveState();
+        renderAll();
+      }
+
+      /* ================= RENDER TAB 3: SALARY & PAY ================= */
+      function renderSalaryTab() {
+        const incPlan = !!state.settings.includePlannedInSalary;
+        const wageInput = document.getElementById('inputDefaultWage');
+        const trainInput = document.getElementById('inputDefaultTrain');
+        const curInput = document.getElementById('inputCurrency');
+
+        if (document.activeElement !== wageInput) {
+          wageInput.value = state.settings.defaultWage !== null ? state.settings.defaultWage : '';
+        }
+        if (document.activeElement !== trainInput) {
+          trainInput.value = state.settings.defaultTrainFee !== null ? state.settings.defaultTrainFee : '';
+        }
+        if (document.activeElement !== curInput) {
+          curInput.value = state.settings.currency || '¥';
+        }
+        document.getElementById('toggleIncludePlanned').checked = incPlan;
+        document.getElementById('salaryModeBadge').textContent = incPlan ? 'Earned + Planned' : 'Earned Only';
+
+        const hint = document.getElementById('ratesBlankHint');
+        if (state.settings.defaultWage === null && state.settings.defaultTrainFee === null) {
+          hint.textContent = 'Enter your default hourly wage and train fee above to auto-calculate pay across all logged shifts.';
+        } else {
+          hint.textContent = '';
+        }
+
+        // Overview 4-Level cards
+        const dailyPay = computeRangePay(anchorDate, anchorDate, incPlan);
+        document.getElementById('ovDailyLabel').textContent = 'Daily (' + fmtDateShort(anchorDate) + ')';
+        document.getElementById('ovDailyVal').textContent = dailyPay.hasAny ? fmtMoney(dailyPay.total) : '—';
+        document.getElementById('ovDailySub').textContent = fmtHours(dailyPay.minutes) + ' · ' + dailyPay.count + ' shift(s)';
+
+        const winStart = addDays(anchorDate, -6);
+        const weeklyPay = computeRangePay(winStart, anchorDate, incPlan);
+        document.getElementById('ovWeeklyVal').textContent = weeklyPay.hasAny ? fmtMoney(weeklyPay.total) : '—';
+        document.getElementById('ovWeeklySub').textContent = fmtHours(weeklyPay.minutes) + ' · ' + weeklyPay.count + ' shift(s)';
+
+        const pInfo = getPeriodInfo(activePeriodId);
+        const monthlyPay = computeRangePay(pInfo.startYMD, pInfo.endYMD, incPlan);
+        document.getElementById('ovMonthlyLabel').textContent = 'Monthly (' + pInfo.shortLabel + ')';
+        document.getElementById('ovMonthlyVal').textContent = monthlyPay.hasAny ? fmtMoney(monthlyPay.total) : '—';
+        document.getElementById('ovMonthlySub').textContent = fmtHours(monthlyPay.minutes) + ' · ' + monthlyPay.count + ' shift(s)';
+
+        // Yearly totals (sum of all 12 pay periods whose payday is in yearlyTableYear)
+        let yrGross = 0, yrHasGross = false, yrNet = 0, yrHasNet = false, yrMins = 0;
+        const tbody = document.getElementById('yearlyTableBody');
+        tbody.innerHTML = '';
+
+        for (let m = 1; m <= 12; m++) {
+          const pid = yearlyTableYear + '-' + pad2(m);
+          const info = getPeriodInfo(pid);
+          const pPay = computeRangePay(info.startYMD, info.endYMD, incPlan);
+          const actObj = state.actualSalaries[pid];
+          const actNet = (actObj && actObj.netAmount !== null && actObj.netAmount !== undefined && actObj.netAmount !== '') ? Number(actObj.netAmount) : null;
+
+          yrMins += pPay.minutes;
+          if (pPay.hasAny) { yrGross += pPay.total; yrHasGross = true; }
+          if (actNet !== null && !isNaN(actNet)) { yrNet += actNet; yrHasNet = true; }
+
+          const diff = (pPay.hasAny && actNet !== null) ? (pPay.total - actNet) : null;
+
+          const tr = document.createElement('tr');
+          tr.className = 'clickable-row' + (pid === activePeriodId ? ' active-period-row' : '');
+          tr.innerHTML = `
+            <td><b>${MONTHS_SHORT[m - 1]} ${parseYMD(info.paydayYMD).getDate()}</b></td>
+            <td class="muted">${info.shortLabel}</td>
+            <td class="num">${pPay.minutes > 0 ? fmtHours(pPay.minutes) : '—'}</td>
+            <td class="num">${pPay.hasAny && pPay.minutes > 0 ? fmtMoney(pPay.total) : '—'}</td>
+            <td class="num" style="color:var(--green)">${actNet !== null ? fmtMoney(actNet) : '—'}</td>
+            <td class="num muted">${diff !== null ? fmtMoney(diff) : '—'}</td>
+          `;
+          tr.addEventListener('click', () => {
+            activePeriodId = pid;
+            renderSalaryTab();
+          });
+          tbody.appendChild(tr);
+        }
+
+        const yrDiff = (yrHasGross && yrHasNet) ? (yrGross - yrNet) : null;
+        document.getElementById('yearlyTableYear').textContent = String(yearlyTableYear);
+        document.getElementById('yearlyTableFoot').innerHTML = `
+          <tr>
+            <td colspan="2">${yearlyTableYear} Total</td>
+            <td class="num">${fmtHours(yrMins)}</td>
+            <td class="num">${yrHasGross ? fmtMoney(yrGross) : '—'}</td>
+            <td class="num">${yrHasNet ? fmtMoney(yrNet) : '—'}</td>
+            <td class="num">${yrDiff !== null ? fmtMoney(yrDiff) : '—'}</td>
+          </tr>
+        `;
+
+        document.getElementById('ovYearlyLabel').textContent = 'Yearly (' + yearlyTableYear + ' Paydays)';
+        document.getElementById('ovYearlyVal').textContent = yrHasGross ? fmtMoney(yrGross) : '—';
+        document.getElementById('ovYearlySub').textContent = 'Actual Net: ' + (yrHasNet ? fmtMoney(yrNet) : '—');
+
+        // Active Pay Period Detail Card
+        document.getElementById('periodPaydayBadge').textContent = 'Payday: ' + fmtDateMed(pInfo.paydayYMD);
+        document.getElementById('periodTitleText').textContent = pInfo.label;
+        document.getElementById('periodSubText').textContent =
+          `${fmtHours(monthlyPay.minutes)} total across ${monthlyPay.count} shift(s)`;
+
+        document.getElementById('periodWagePay').textContent = monthlyPay.wagePay !== null ? fmtMoney(monthlyPay.wagePay) : '—';
+        document.getElementById('periodTrainPay').textContent = monthlyPay.trainPay !== null ? fmtMoney(monthlyPay.trainPay) : '—';
+        document.getElementById('periodGrossPay').textContent = monthlyPay.hasAny ? fmtMoney(monthlyPay.total) : '—';
+
+        // Actual Net Input
+        const netInput = document.getElementById('inputActualNet');
+        const savedAct = state.actualSalaries[activePeriodId];
+        const savedNet = (savedAct && savedAct.netAmount !== null && savedAct.netAmount !== undefined && savedAct.netAmount !== '') ? Number(savedAct.netAmount) : null;
+        if (document.activeElement !== netInput) {
+          netInput.value = savedNet !== null ? savedNet : '';
+        }
+
+        const taxSummary = document.getElementById('taxDiffSummary');
+        if (savedNet !== null && monthlyPay.hasAny && monthlyPay.total > 0) {
+          const taxDed = monthlyPay.total - savedNet;
+          const pctKeep = Math.round((savedNet / monthlyPay.total) * 1000) / 10;
+          taxSummary.innerHTML = `Tax / Deductions: <b style="color:var(--amber)">${fmtMoney(taxDed)}</b> · Take-Home Rate: <b style="color:var(--green)">${pctKeep}%</b>`;
+        } else if (savedNet !== null) {
+          taxSummary.innerHTML = `Recorded actual take-home: <b style="color:var(--green)">${fmtMoney(savedNet)}</b> (enter default rates to see tax difference).`;
+        } else {
+          taxSummary.textContent = 'Enter the exact amount deposited on ' + fmtDateMed(pInfo.paydayYMD) + ' to calculate tax & deductions.';
+        }
+
+        // Itemized Period Shifts
+        document.getElementById('periodShiftCount').textContent = monthlyPay.count + ' shifts';
+        const pList = document.getElementById('periodShiftList');
+        pList.innerHTML = '';
+        if (monthlyPay.shifts.length === 0) {
+          pList.innerHTML = '<div class="small muted" style="padding:10px 2px">No shifts logged in this 16th–15th pay period.</div>';
+        } else {
+          monthlyPay.shifts.forEach((s) => {
+            const p = computeShiftPay(s);
+            const wRate = s.customWage !== null ? s.customWage : state.settings.defaultWage;
+            const tRate = s.customTrainFee !== null ? s.customTrainFee : state.settings.defaultTrainFee;
+            const rateTags = [];
+            if (wRate !== null) rateTags.push(`${fmtMoney(wRate)}/h${s.customWage !== null ? ' (custom)' : ''}`);
+            if (tRate !== null) rateTags.push(`Train ${fmtMoney(tRate)}${s.customTrainFee !== null ? ' (custom)' : ''}`);
+            if (s.note) rateTags.push(escapeHtml(s.note));
+
+            const row = document.createElement('div');
+            row.className = 'day-row';
+            row.innerHTML = `
+              <div class="day-left">
+                <div class="day-title">
+                  <span>${fmtDateShort(s.date)}</span>
+                  ${s.status === 'planned' ? '<span class="badge badge-plan">Planned</span>' : ''}
+                </div>
+                <div class="day-sub">${rateTags.length ? rateTags.join(' · ') : 'Default rates not set'}</div>
+              </div>
+              <div class="day-right">
+                <div>
+                  <div class="day-hours">${fmtHours(s.minutes)}</div>
+                  ${p.hasAny ? `<div class="day-pay">${fmtMoney(p.total)}</div>` : ''}
+                </div>
+              </div>
+            `;
+            row.addEventListener('click', () => openShiftModal(s.date, s.id));
+            pList.appendChild(row);
+          });
+        }
+      }
+
+      /* ================= RENDER TAB 4: SETTINGS ================= */
+      function renderSettingsTab() {
+        const capIn = document.getElementById('inputWeeklyCap');
+        if (document.activeElement !== capIn) {
+          capIn.value = state.settings.weeklyCapHours || 40;
+        }
+        applyTheme();
+      }
+
+      /* ================= UNIFIED SHIFT MODAL ================= */
+      function openShiftModal(dateYMD, shiftId, defaultStatus) {
+        modalDate = dateYMD;
+        const dayShifts = getShiftsOnDate(dateYMD);
+        document.getElementById('modalDateHeading').textContent = fmtDateShort(dateYMD);
+        document.getElementById('modalDateSub').textContent = fmtDateMed(dateYMD) + ' · Period ' + getPeriodInfo(getPeriodIdForDate(dateYMD)).shortLabel;
+
+        if (shiftId) {
+          editingShiftId = shiftId;
+        } else if (dayShifts.length === 1) {
+          editingShiftId = dayShifts[0].id;
+        } else {
+          editingShiftId = null;
+        }
+
+        renderModalExistingList();
+        populateModalForm(defaultStatus);
+        document.getElementById('shiftModal').classList.add('open');
+      }
+
+      function renderModalExistingList() {
+        const dayShifts = getShiftsOnDate(modalDate);
+        const wrap = document.getElementById('modalExistingWrap');
+        const list = document.getElementById('modalExistingList');
+        if (dayShifts.length === 0) {
+          wrap.classList.add('hidden');
+          list.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hidden');
+        list.innerHTML = '';
+        dayShifts.forEach((s) => {
+          const item = document.createElement('div');
+          item.className = 'existing-shift-item' + (s.id === editingShiftId ? ' editing' : '');
+          item.innerHTML = `
+            <div style="min-width:0">
+              <div style="font-weight:700;font-size:13.5px">
+                ${fmtHours(s.minutes)}
+                <span class="badge ${s.status === 'planned' ? 'badge-plan' : 'badge-green'}">${s.status}</span>
+              </div>
+              <div class="xsmall muted">${s.mode === 'time' ? (s.startTime + '–' + s.endTime + (s.breakMinutes ? ' (-' + s.breakMinutes + 'm)' : '')) : 'Quick entry'}${s.note ? ' · ' + escapeHtml(s.note) : ''}</div>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="btn-xs edit-ex-btn">Edit</button>
+              <button type="button" class="btn-xs btn-danger del-ex-btn">✕</button>
+            </div>
+          `;
+          item.querySelector('.edit-ex-btn').addEventListener('click', () => {
+            editingShiftId = s.id;
+            renderModalExistingList();
+            populateModalForm();
+          });
+          item.querySelector('.del-ex-btn').addEventListener('click', () => {
+            state.shifts = state.shifts.filter((x) => x.id !== s.id);
+            if (editingShiftId === s.id) editingShiftId = null;
+            saveState();
+            renderAll();
+            renderModalExistingList();
+            populateModalForm();
+          });
+          list.appendChild(item);
+        });
+      }
+
+      function populateModalForm(defaultStatus) {
+        const existing = editingShiftId ? state.shifts.find((s) => s.id === editingShiftId) : null;
+        const delBtn = document.getElementById('btnDeleteShift');
+        const saveBtn = document.getElementById('btnSaveShift');
+
+        if (existing) {
+          setModalStatus(existing.status);
+          setModalMode(existing.mode);
+          const h = Math.floor(existing.minutes / 60);
+          const m = existing.minutes % 60;
+          document.getElementById('mHours').value = h;
+          document.getElementById('mMins').value = m;
+          document.getElementById('mDecimal').value = Math.round((existing.minutes / 60) * 100) / 100;
+          document.getElementById('mStartTime').value = existing.startTime || '14:00';
+          document.getElementById('mEndTime').value = existing.endTime || '19:30';
+          document.getElementById('mBreakMins').value = existing.breakMinutes || 0;
+          document.getElementById('mCustomWage').value = existing.customWage !== null ? existing.customWage : '';
+          document.getElementById('mCustomTrain').value = existing.customTrainFee !== null ? existing.customTrainFee : '';
+          document.getElementById('mNote').value = existing.note || '';
+          delBtn.classList.remove('hidden');
+          saveBtn.style.gridColumn = 'span 1';
+          saveBtn.textContent = 'Update Shift';
+        } else {
+          const autoStatus = defaultStatus || (modalDate > todayYMD() ? 'planned' : 'worked');
+          setModalStatus(autoStatus);
+          setModalMode('quick');
+          document.getElementById('mHours').value = 5;
+          document.getElementById('mMins').value = 30;
+          document.getElementById('mDecimal').value = 5.5;
+          document.getElementById('mStartTime').value = '14:00';
+          document.getElementById('mEndTime').value = '19:30';
+          document.getElementById('mBreakMins').value = 0;
+          document.getElementById('mCustomWage').value = '';
+          document.getElementById('mCustomTrain').value = '';
+          document.getElementById('mNote').value = '';
+          delBtn.classList.add('hidden');
+          saveBtn.style.gridColumn = 'span 2';
+          saveBtn.textContent = 'Save Shift';
+        }
+        updateModalPreview();
+      }
+
+      function setModalStatus(st) {
+        modalStatus = st === 'planned' ? 'planned' : 'worked';
+        document.getElementById('segStatusWorked').classList.toggle('active', modalStatus === 'worked');
+        document.getElementById('segStatusPlanned').classList.toggle('active', modalStatus === 'planned');
+      }
+
+      function setModalMode(md) {
+        modalMode = md === 'time' ? 'time' : 'quick';
+        document.getElementById('segModeQuick').classList.toggle('active', modalMode === 'quick');
+        document.getElementById('segModeTime').classList.toggle('active', modalMode === 'time');
+        document.getElementById('quickModeFields').classList.toggle('hidden', modalMode !== 'quick');
+        document.getElementById('timeModeFields').classList.toggle('hidden', modalMode !== 'time');
+        updateModalPreview();
+      }
+
+      function getModalCalculatedMinutes() {
+        if (modalMode === 'quick') {
+          const h = Math.max(0, Number(document.getElementById('mHours').value) || 0);
+          const m = Math.max(0, Number(document.getElementById('mMins').value) || 0);
+          return Math.round(h * 60 + m);
+        } else {
+          const st = document.getElementById('mStartTime').value || '00:00';
+          const en = document.getElementById('mEndTime').value || '00:00';
+          const brk = Math.max(0, Number(document.getElementById('mBreakMins').value) || 0);
+          const [sh, sm] = st.split(':').map(Number);
+          const [eh, em] = en.split(':').map(Number);
+          let diff = (eh * 60 + em) - (sh * 60 + sm);
+          if (diff <= 0) diff += 24 * 60; // overnight shift support
+          return Math.max(0, diff - brk);
+        }
+      }
+
+      function updateModalPreview() {
+        const mins = getModalCalculatedMinutes();
+        if (modalMode === 'time') {
+          document.getElementById('mTimeCalcPreview').textContent = 'Calculated duration: ' + fmtHours(mins);
+        }
+        // Simulate saving this shift and check all overlapping 7-day windows touching modalDate
+        const simList = state.shifts.filter((s) => s.id !== editingShiftId);
+        if (mins > 0) {
+          simList.push({ id: '__sim__', date: modalDate, minutes: mins, status: modalStatus });
+        }
+        const cap = getCapMinutes();
+        let worstTotal = 0;
+        let worstRange = null;
+        for (let offset = -6; offset <= 0; offset++) {
+          const wStart = addDays(modalDate, offset);
+          const wEnd = addDays(wStart, 6);
+          const st = getMinutesInRange(wStart, wEnd, simList);
+          if (st.total > worstTotal) {
+            worstTotal = st.total;
+            worstRange = { startYMD: wStart, endYMD: wEnd };
+          }
+        }
+        const box = document.getElementById('mImpactPreview');
+        if (worstTotal > cap) {
+          box.className = 'alert-box alert-red';
+          box.innerHTML = `<b style="color:var(--red)">⚠ Exceeds ${cap / 60}h cap by ${fmtHours(worstTotal - cap)}</b><span class="xsmall">Peak 7-day window (${fmtDateShort(worstRange.startYMD)} – ${fmtDateShort(worstRange.endYMD)}): ${fmtHours(worstTotal)}</span>`;
+        } else {
+          box.className = 'alert-box';
+          box.style.background = 'var(--green-bg)';
+          box.style.borderColor = 'rgba(56, 201, 133, 0.3)';
+          box.innerHTML = `<b style="color:var(--green)">✓ Safe across all rolling 7-day windows</b><span class="xsmall">Peak 7-day total: ${fmtHours(worstTotal)} / ${cap / 60}h (${fmtHours(cap - worstTotal)} left)</span>`;
+        }
+      }
+
+      function closeShiftModal() {
+        document.getElementById('shiftModal').classList.remove('open');
+      }
+
+      /* ================= RENDER ALL ================= */
+      function renderAll() {
+        applyTheme();
+        renderWorkTab();
+        renderCalendarTab();
+        renderSalaryTab();
+        renderSettingsTab();
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      /* ================= STATIC PWA EXPORTS ================= */
+      function downloadBlob(filename, blob) {
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (e) {
+          alert('Download blocked in this preview. Use the ZIP package or open in Chrome.');
+        }
+      }
+
+      function renderCanvasIconBlob(size, cb) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const svgStr = getSebastianSvg(size);
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, size, size);
+            canvas.toBlob((blob) => { if (blob) cb(blob); }, 'image/png');
+          };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+        } catch (e) {}
+      }
+
+      /* ================= EVENT LISTENERS ================= */
+      function bindEvents() {
+        // Bottom Nav
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-tab');
+            activeTab = tab;
+            document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab));
+            renderAll();
+          });
+        });
+
+        // Work Hours controls
+        document.getElementById('btnPrevDay').addEventListener('click', () => { anchorDate = addDays(anchorDate, -1); renderAll(); });
+        document.getElementById('btnNextDay').addEventListener('click', () => { anchorDate = addDays(anchorDate, 1); renderAll(); });
+        document.getElementById('btnToday').addEventListener('click', () => { anchorDate = todayYMD(); renderAll(); });
+        document.getElementById('btnTomorrow').addEventListener('click', () => { anchorDate = addDays(todayYMD(), 1); renderAll(); });
+        document.getElementById('anchorDateInput').addEventListener('change', (e) => {
+          if (e.target.value) { anchorDate = e.target.value; renderAll(); }
+        });
+        document.getElementById('btnQuickAddAnchor').addEventListener('click', () => openShiftModal(anchorDate));
+        document.getElementById('btnLogTomorrow').addEventListener('click', () => openShiftModal(addDays(anchorDate, 1), null, 'planned'));
+        document.getElementById('btnViewTomorrow').addEventListener('click', () => { anchorDate = addDays(anchorDate, 1); renderAll(); });
+
+        // Calendar controls
+        document.getElementById('btnCalPrev').addEventListener('click', () => {
+          calViewMonth -= 1;
+          if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; }
+          renderCalendarTab();
+        });
+        document.getElementById('btnCalNext').addEventListener('click', () => {
+          calViewMonth += 1;
+          if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; }
+          renderCalendarTab();
+        });
+        document.getElementById('btnCalToday').addEventListener('click', () => {
+          const t = todayYMD();
+          calSelectedDate = t;
+          const d = parseYMD(t);
+          calViewYear = d.getFullYear();
+          calViewMonth = d.getMonth();
+          renderCalendarTab();
+        });
+
+        // Paint & Batch
+        document.getElementById('btnTogglePaint').addEventListener('click', () => {
+          paintMode = !paintMode;
+          const btn = document.getElementById('btnTogglePaint');
+          btn.textContent = 'Paint Mode: ' + (paintMode ? 'ON' : 'OFF');
+          btn.classList.toggle('btn-gold', paintMode);
+          document.getElementById('paintConfigBox').classList.toggle('hidden', !paintMode);
+        });
+        document.getElementById('btnToggleBatch').addEventListener('click', () => {
+          const box = document.getElementById('batchConfigBox');
+          box.classList.toggle('hidden');
+          if (!box.classList.contains('hidden')) {
+            if (!document.getElementById('batchStart').value) document.getElementById('batchStart').value = calSelectedDate;
+            if (!document.getElementById('batchEnd').value) document.getElementById('batchEnd').value = addDays(calSelectedDate, 6);
+          }
+        });
+        document.querySelectorAll('.paint-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.paint-preset').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const m = Number(btn.getAttribute('data-mins'));
+            document.getElementById('paintHours').value = Math.floor(m / 60);
+            document.getElementById('paintMins').value = m % 60;
+          });
+        });
+        document.querySelectorAll('#batchWeekdays .chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => btn.classList.toggle('active'));
+        });
+        document.getElementById('btnApplyBatch').addEventListener('click', () => {
+          const sDate = document.getElementById('batchStart').value;
+          const eDate = document.getElementById('batchEnd').value;
+          if (!sDate || !eDate || sDate > eDate) { alert('Please select a valid Start and End date.'); return; }
+          const activeDows = new Set(Array.from(document.querySelectorAll('#batchWeekdays .chip-btn.active')).map((b) => Number(b.getAttribute('data-dow'))));
+          const mins = Math.round((Number(document.getElementById('batchHours').value) || 0) * 60 + (Number(document.getElementById('batchMins').value) || 0));
+          if (mins <= 0 || activeDows.size === 0) { alert('Select at least one weekday and a duration > 0.'); return; }
+          const cwRaw = document.getElementById('batchWage').value;
+          let cur = sDate;
+          let added = 0;
+          while (cur <= eDate && added < 366) {
+            if (activeDows.has(parseYMD(cur).getDay())) {
+              state.shifts.push(normalizeShift({
+                date: cur,
+                minutes: mins,
+                status: 'planned',
+                mode: 'quick',
+                customWage: cwRaw !== '' ? Number(cwRaw) : null
+              }));
+              added++;
+            }
+            cur = addDays(cur, 1);
+          }
+          saveState();
+          renderAll();
+          showSavedToast('Added ' + added + ' planned ✓');
+        });
+        document.getElementById('btnConfirmPastPlanned').addEventListener('click', () => {
+          const t = todayYMD();
+          state.shifts.forEach((s) => {
+            if (s.status === 'planned' && s.date <= t) s.status = 'worked';
+          });
+          saveState();
+          renderAll();
+        });
+
+        // Salary controls
+        document.getElementById('inputDefaultWage').addEventListener('input', (e) => {
+          state.settings.defaultWage = e.target.value !== '' ? Number(e.target.value) : null;
+          saveState();
+          renderAll();
+        });
+        document.getElementById('inputDefaultTrain').addEventListener('input', (e) => {
+          state.settings.defaultTrainFee = e.target.value !== '' ? Number(e.target.value) : null;
+          saveState();
+          renderAll();
+        });
+        document.getElementById('inputCurrency').addEventListener('input', (e) => {
+          state.settings.currency = e.target.value || '¥';
+          saveState();
+          renderAll();
+        });
+        document.getElementById('toggleIncludePlanned').addEventListener('change', (e) => {
+          state.settings.includePlannedInSalary = e.target.checked;
+          saveState();
+          renderSalaryTab();
+        });
+        document.getElementById('btnPeriodPrev').addEventListener('click', () => { activePeriodId = shiftPeriodId(activePeriodId, -1); yearlyTableYear = getPeriodInfo(activePeriodId).payYear; renderSalaryTab(); });
+        document.getElementById('btnPeriodNext').addEventListener('click', () => { activePeriodId = shiftPeriodId(activePeriodId, 1); yearlyTableYear = getPeriodInfo(activePeriodId).payYear; renderSalaryTab(); });
+        document.getElementById('btnPeriodCurrent').addEventListener('click', () => { activePeriodId = getPeriodIdForDate(todayYMD()); yearlyTableYear = getPeriodInfo(activePeriodId).payYear; renderSalaryTab(); });
+        document.getElementById('btnPeriodLastNov').addEventListener('click', () => { activePeriodId = '2026-12'; yearlyTableYear = 2026; renderSalaryTab(); });
+        document.getElementById('btnYearPrev').addEventListener('click', () => { yearlyTableYear -= 1; renderSalaryTab(); });
+        document.getElementById('btnYearNext').addEventListener('click', () => { yearlyTableYear += 1; renderSalaryTab(); });
+        document.getElementById('btnSaveActualNet').addEventListener('click', () => {
+          const val = document.getElementById('inputActualNet').value;
+          if (val === '') {
+            delete state.actualSalaries[activePeriodId];
+          } else {
+            state.actualSalaries[activePeriodId] = { netAmount: Number(val) };
+          }
+          saveState();
+          renderSalaryTab();
+        });
+
+        // Settings controls
+        document.getElementById('inputWeeklyCap').addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          if (v > 0) { state.settings.weeklyCapHours = v; saveState(); renderAll(); }
+        });
+        document.getElementById('toggleLightTheme').addEventListener('change', (e) => {
+          state.settings.theme = e.target.checked ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+        });
+
+        // PWA Install
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+        });
+        document.getElementById('btnInstallPwa').addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            return;
+          }
+          const guide = document.getElementById('installGuideBox');
+          guide.classList.toggle('hidden');
+          guide.innerHTML = `<b>How to Install Sebastian:</b><br/>
+            • <b>Android (Chrome):</b> Tap the top-right <b>⋮</b> menu → <b>Add to Home screen</b> → <b>Install</b>.<br/>
+            • <b>iPhone (Safari):</b> Tap the <b>Share</b> button → <b>Add to Home Screen</b>.<br/>
+            <span class="muted">Note: Full installation requires opening Sebastian over HTTPS (GitHub Pages / Netlify) in your browser.</span>`;
+        });
+
+        // Static PWA downloads
+        document.getElementById('dlIndexHtml').addEventListener('click', () => {
+          downloadBlob('index.html', new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+        });
+        document.getElementById('dlIcon192').addEventListener('click', () => renderCanvasIconBlob(192, (b) => downloadBlob('icon-192.png', b)));
+        document.getElementById('dlIcon512').addEventListener('click', () => renderCanvasIconBlob(512, (b) => downloadBlob('icon-512.png', b)));
+        document.getElementById('dlManifest').addEventListener('click', () => {
+          const m = {
+            name: 'Sebastian — Personal Shift & Pay Steward',
+            short_name: 'Sebastian',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            background_color: '#0e111b',
+            theme_color: '#0e111b',
+            icons: [
+              { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+            ]
+          };
+          downloadBlob('manifest.json', new Blob([JSON.stringify(m, null, 2)], { type: 'application/manifest+json' }));
+        });
+        document.getElementById('dlSwJs').addEventListener('click', () => {
+          const sw = "const CACHE_NAME='sebastian-pwa-v1';const URLS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(URLS)).then(()=>self.skipWaiting()));});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r&&r.status===200){const c=r.clone();caches.open(CACHE_NAME).then(ca=>ca.put(e.request,c));}return r;}).catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))));});";
+          downloadBlob('sw.js', new Blob([sw], { type: 'application/javascript' }));
+        });
+
+        // Backup & Restore
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const fname = 'sebastian-backup-' + todayYMD() + '.json';
+          downloadBlob(fname, new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+        });
+        document.getElementById('btnImportJson').addEventListener('click', () => {
+          document.getElementById('importFileInput').click();
+        });
+        document.getElementById('importFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || !Array.isArray(parsed.shifts)) throw new Error('Invalid');
+              pendingImportData = parsed;
+              document.getElementById('importSummaryText').textContent =
+                `Found ${parsed.shifts.length} shifts and ${Object.keys(parsed.actualSalaries || {}).length} after-tax salary record(s). Choose Merge (keeps existing) or Replace All.`;
+              document.getElementById('importModal').classList.add('open');
+            } catch (err) {
+              alert('Could not read that JSON backup file.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        document.getElementById('btnCloseImportModal').addEventListener('click', () => document.getElementById('importModal').classList.remove('open'));
+        document.getElementById('btnImportMerge').addEventListener('click', () => {
+          if (!pendingImportData) return;
+          const existingIds = new Set(state.shifts.map((s) => s.id));
+          pendingImportData.shifts.forEach((s) => {
+            const ns = normalizeShift(s);
+            if (!existingIds.has(ns.id)) state.shifts.push(ns);
+          });
+          Object.assign(state.actualSalaries, pendingImportData.actualSalaries || {});
+          saveState();
+          renderAll();
+          document.getElementById('importModal').classList.remove('open');
+        });
+        document.getElementById('btnImportReplace').addEventListener('click', () => {
+          if (!pendingImportData) return;
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, pendingImportData.settings || {});
+          state.shifts = pendingImportData.shifts.map(normalizeShift);
+          state.actualSalaries = pendingImportData.actualSalaries || {};
+          saveState();
+          renderAll();
+          document.getElementById('importModal').classList.remove('open');
+        });
+
+        // Data management
+        document.getElementById('btnReseedNovDec').addEventListener('click', () => {
+          if (!confirm('Restore the 21 weekday shifts (114h 30m) for Nov 16 – Dec 15, 2026? Shifts outside this period will be kept.')) return;
+          state.shifts = state.shifts.filter((s) => s.date < '2026-11-16' || s.date > '2026-12-15');
+          state.shifts = state.shifts.concat(buildNovDec2026Shifts());
+          saveState();
+          renderAll();
+        });
+        document.getElementById('btnClearPlanned').addEventListener('click', () => {
+          if (!confirm('Remove all Planned shifts? Worked shifts will remain untouched.')) return;
+          state.shifts = state.shifts.filter((s) => s.status !== 'planned');
+          saveState();
+          renderAll();
+        });
+        document.getElementById('btnClearAll').addEventListener('click', () => {
+          if (!confirm('Delete ALL shifts and actual salary records? Your settings will remain.')) return;
+          state.shifts = [];
+          state.actualSalaries = {};
+          saveState();
+          renderAll();
+        });
+
+        // Shift Modal events
+        document.getElementById('btnCloseShiftModal').addEventListener('click', closeShiftModal);
+        document.getElementById('shiftModal').addEventListener('click', (e) => {
+          if (e.target.id === 'shiftModal') closeShiftModal();
+        });
+        document.getElementById('btnNewShiftSameDay').addEventListener('click', () => {
+          editingShiftId = null;
+          renderModalExistingList();
+          populateModalForm();
+        });
+        document.getElementById('segStatusWorked').addEventListener('click', () => setModalStatus('worked'));
+        document.getElementById('segStatusPlanned').addEventListener('click', () => setModalStatus('planned'));
+        document.getElementById('segModeQuick').addEventListener('click', () => setModalMode('quick'));
+        document.getElementById('segModeTime').addEventListener('click', () => setModalMode('time'));
+
+        document.querySelectorAll('.shift-preset').forEach((b) => {
+          b.addEventListener('click', () => {
+            const mins = Number(b.getAttribute('data-mins'));
+            document.getElementById('mHours').value = Math.floor(mins / 60);
+            document.getElementById('mMins').value = mins % 60;
+            document.getElementById('mDecimal').value = Math.round((mins / 60) * 100) / 100;
+            updateModalPreview();
+          });
+        });
+
+        ['mHours', 'mMins'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', () => {
+            const h = Math.max(0, Number(document.getElementById('mHours').value) || 0);
+            const m = Math.max(0, Number(document.getElementById('mMins').value) || 0);
+            document.getElementById('mDecimal').value = Math.round(((h * 60 + m) / 60) * 100) / 100;
+            updateModalPreview();
+          });
+        });
+        document.getElementById('mDecimal').addEventListener('input', (e) => {
+          const dec = Math.max(0, Number(e.target.value) || 0);
+          const totalM = Math.round(dec * 60);
+          document.getElementById('mHours').value = Math.floor(totalM / 60);
+          document.getElementById('mMins').value = totalM % 60;
+          updateModalPreview();
+        });
+        ['mStartTime', 'mEndTime', 'mBreakMins'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateModalPreview);
+        });
+        document.getElementById('btnZeroTrain').addEventListener('click', () => {
+          document.getElementById('mCustomTrain').value = '0';
+        });
+
+        document.getElementById('btnDeleteShift').addEventListener('click', () => {
+          if (!editingShiftId) return;
+          state.shifts = state.shifts.filter((s) => s.id !== editingShiftId);
+          saveState();
+          renderAll();
+          closeShiftModal();
+        });
+
+        document.getElementById('btnSaveShift').addEventListener('click', () => {
+          const mins = getModalCalculatedMinutes();
+          if (mins <= 0) { alert('Please enter a shift duration greater than 0.'); return; }
+          const cw = document.getElementById('mCustomWage').value;
+          const ct = document.getElementById('mCustomTrain').value;
+          const shiftObj = normalizeShift({
+            id: editingShiftId || uid(),
+            date: modalDate,
+            minutes: mins,
+            status: modalStatus,
+            mode: modalMode,
+            startTime: modalMode === 'time' ? document.getElementById('mStartTime').value : '',
+            endTime: modalMode === 'time' ? document.getElementById('mEndTime').value : '',
+            breakMinutes: modalMode === 'time' ? (Number(document.getElementById('mBreakMins').value) || 0) : 0,
+            customWage: cw !== '' ? Number(cw) : null,
+            customTrainFee: ct !== '' ? Number(ct) : null,
+            note: document.getElementById('mNote').value.trim()
+          });
+          if (editingShiftId) {
+            const idx = state.shifts.findIndex((s) => s.id === editingShiftId);
+            if (idx >= 0) state.shifts[idx] = shiftObj;
+            else state.shifts.push(shiftObj);
+          } else {
+            state.shifts.push(shiftObj);
+          }
+          saveState();
+          renderAll();
+          closeShiftModal();
+        });
+      }
+
+      /* ================= BOOTSTRAP ================= */
+      function init() {
+        loadState();
+        document.getElementById('headerBrandIcon').innerHTML = getSebastianSvg(38);
+        document.getElementById('previewRounded').innerHTML = getSebastianSvg(72);
+        document.getElementById('previewCircle').innerHTML = getSebastianSvg(72);
+        bindEvents();
+        renderAll();
+
+        // Register Service Worker cleanly on http/https
+        try {
+          if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

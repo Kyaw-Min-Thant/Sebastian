@@ -1,0 +1,31 @@
+{
+  "name": "Sebastian — Personal Shift & Pay Steward",
+  "short_name": "Sebastian",
+  "description": "Rolling 7-day work hour steward, calendar schedule planner, and 16th–15th salary tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0e111b",
+  "theme_color": "#0e111b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
